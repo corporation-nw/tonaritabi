@@ -141,6 +141,8 @@ html[data-l="zh"] .card h4{font-family:var(--mincho-tc)}
 .mem .likes{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .mem .likes span{font-size:12px;color:var(--rose-deep);background:var(--sakura-tint);border-radius:999px;padding:3px 10px}
 .mem q{display:block;margin-top:12px;font-size:14px;line-height:1.85;color:var(--ink-2);quotes:none}
+.mem .ask{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;background:#06c755;border-radius:999px;padding:9px 18px;text-decoration:none}
+.mem .ask:hover{filter:brightness(.95)}
 .mem-note{margin-top:22px;font-size:12px;color:var(--ink-3);line-height:1.8}
 /* steps */
 .steps{margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
@@ -327,8 +329,8 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
     <p class="sub ja">運営との面談・本人確認が済み、掲載に同意した方をご紹介しています。</p>
     <p class="sub zh" lang="zh-Hant">以下是已完成面談與身分確認，並同意刊登的朋友。</p>
     <div class="mem-grid" id="memGrid"></div>
-    <p class="mem-note ja">※ 連絡先は載せていません。ご紹介は、登録後に運営からおつなぎします。</p>
-    <p class="mem-note zh" lang="zh-Hant">※ 不刊登聯絡方式。登記後，將由營運團隊為您介紹。</p>
+    <p class="mem-note ja">※ 「この人に会いたい」を押すと、となり旅の公式LINEに申請のメッセージが入ります。申請は、登録と運営との面談が済んだ方から受け付けます。相手の方が「会いたい」と答えたら、運営を交えた3人のLINEグループをお作りします。連絡先は載せていません。</p>
+    <p class="mem-note zh" lang="zh-Hant">※ 按下「想認識這位朋友」，就會在「となり旅」官方LINE輸入申請訊息。申請需先完成登記與營運團隊面談。對方也表示「想見面」後，我們會建立一個有營運團隊在內的三人LINE群組。本頁不刊登聯絡方式。</p>
   </div>
 </section>
 
@@ -341,7 +343,7 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
       <div class="step"><h3 class="ja">LINEで友だち追加</h3><h3 class="zh" lang="zh-Hant">加LINE好友</h3><p class="ja">ボタンを押すと、となり旅の公式LINEが開きます。</p><p class="zh" lang="zh-Hant">按下按鈕，就會開啟「となり旅」官方LINE。</p></div>
       <div class="step"><h3 class="ja">登録フォームに答える</h3><h3 class="zh" lang="zh-Hant">填寫登記表單</h3><p class="ja">好きなこと、案内できる地域、旅のスタイルなど。3分ほどです。</p><p class="zh" lang="zh-Hant">興趣、可以帶路的地區、旅行風格等，約3分鐘。</p></div>
       <div class="step"><h3 class="ja">運営と面談</h3><h3 class="zh" lang="zh-Hant">與營運團隊面談</h3><p class="ja">オンラインで15分ほど。本人確認と、ご希望をうかがいます。</p><p class="zh" lang="zh-Hant">線上約15分鐘，確認身分並了解您的希望。</p></div>
-      <div class="step"><h3 class="ja">相性の合う人をご紹介</h3><h3 class="zh" lang="zh-Hant">為您介紹合得來的朋友</h3><p class="ja">好きなことや旅のスタイルが近い人を、運営がおつなぎします。</p><p class="zh" lang="zh-Hant">營運團隊會為您介紹興趣與旅行風格相近的朋友。</p></div>
+      <div class="step"><h3 class="ja">会いたい人に申請</h3><h3 class="zh" lang="zh-Hant">向想認識的人提出申請</h3><p class="ja">「こんな人が、待っています。」から選んで申請できます。運営から、相性の合う人をご紹介することもあります。</p><p class="zh" lang="zh-Hant">可以從「等你來認識的朋友」中選擇並提出申請。營運團隊也會為您介紹合得來的朋友。</p></div>
     </div>
     <div class="steps-cta"><a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja&amp;form=3a4e02b7-5c29-4c48-af55-c3487ec04024"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a></div>
   </div>
@@ -376,6 +378,8 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
         <p class="ja">大丈夫です。翻訳アプリを使いながら交流している人もいます。登録のときに話せる言葉を教えていただき、ご紹介の参考にします。</p><p class="zh" lang="zh-Hant">沒問題。也有人一邊使用翻譯App一邊交流。登記時請告訴我們您會說的語言，我們會作為介紹的參考。</p></details>
       <details><summary class="ja">どんな人が登録できますか？</summary><summary class="zh" lang="zh-Hant">什麼樣的人可以登記？</summary>
         <p class="ja">日本または台湾に住んでいて、地元を案内したい人、相手の国を訪ねてみたい人です。運営との面談と本人確認を受けていただきます。</p><p class="zh" lang="zh-Hant">住在日本或台灣、想帶朋友認識家鄉，或想造訪對方國家的人。登記後需接受營運團隊的面談與身分確認。</p></details>
+      <details><summary class="ja">会いたい人を、自分で選べますか？</summary><summary class="zh" lang="zh-Hant">可以自己選擇想認識的人嗎？</summary>
+        <p class="ja">選べます。このページの「こんな人が、待っています。」で「この人に会いたい」を押すと、公式LINEに申請のメッセージが入るので、そのまま送ってください。運営が相手の方に確認し、相手も「会いたい」と答えたらおつなぎします。相手の方のご都合で見送りになることもあります。申請は、登録と面談が済んだ方から受け付けます。ページに載っていない方とも、運営からご紹介できます。</p><p class="zh" lang="zh-Hant">可以。在本頁「等你來認識的朋友」按下「想認識這位朋友」，官方LINE就會輸入申請訊息，直接送出即可。營運團隊會向對方確認，對方也表示「想見面」後就會為兩位牽線。也可能因為對方的安排而暫緩。申請需先完成登記與面談。沒有刊登在頁面上的朋友，營運團隊也可以為您介紹。</p></details>
       <details><summary class="ja">紹介されたあと、相手とはどうやって連絡を取りますか？</summary><summary class="zh" lang="zh-Hant">被介紹之後，要怎麼和對方聯絡？</summary>
         <p class="ja">お二人とも「会ってみたい」と答えたら、運営を交えた3人のLINEグループをお作りします。自己紹介や日程・場所の相談は、そのグループでどうぞ。個人のLINE IDを最初から教え合う必要はありません。会ったあとに連絡先を交換するかどうかは、お二人で自由に決めてください。</p><p class="zh" lang="zh-Hant">兩位都表示「想見面」後，我們會建立一個有營運團隊在內的三人LINE群組。自我介紹、討論日期和地點，都可以在群組裡進行。一開始不需要交換個人LINE ID。見面之後要不要交換聯絡方式，由兩位自由決定。</p></details>
       <details><summary class="ja">旅行の予約や手配もしてもらえますか？</summary><summary class="zh" lang="zh-Hant">可以幫忙預約或安排旅遊嗎？</summary>
@@ -422,6 +426,7 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
   setLang(location.hash==="#zh"?"zh":"ja");
   // 登録者の紹介（members.json に書いた人だけ表示。0人なら欄ごと隠す）
   const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ask=t=>"https://line.me/R/oaMessage/%40689irgyd/?"+encodeURIComponent(t);
   fetch("members.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(list=>{
     list=(Array.isArray(list)?list:[]).filter(m=>m&&m.name&&m.photo);
     if(!list.length) return;
@@ -432,7 +437,8 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
       return `<article class="mem"><img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
         <div class="t"><div class="who">${mark}<span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
         <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
-        <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q></div></article>`;
+        <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q>
+        <a class="ask ja" href="${ask("【おたがいさま 申請】"+m.name+"さんに会ってみたいです。")}" target="_blank" rel="noopener">この人に会いたい</a><a class="ask zh" lang="zh-Hant" href="${ask("【おたがいさま 申請】我想認識 "+m.name+"。")}" target="_blank" rel="noopener">想認識這位朋友</a></div></article>`;
     }).join("");
     document.getElementById("members").hidden=false;
   }).catch(()=>{});
