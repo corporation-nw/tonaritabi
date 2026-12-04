@@ -125,6 +125,20 @@ html[data-l="zh"] .card h4{font-family:var(--mincho-tc)}
 .circle p{margin-top:14px;font-size:15.5px;line-height:1.9;max-width:620px}
 .circle .imgnote{color:rgba(255,255,255,.8)}
 
+/* members */
+.members{background:var(--paper)}
+.members[hidden]{display:none}
+.mem-grid{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.mem{background:var(--bg);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.mem img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sakura-tint)}
+.mem .t{padding:18px 20px 22px}
+.mem .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mem .nm{font-family:var(--mincho);font-size:19px;font-weight:700;letter-spacing:.04em}
+.mem .area{font-size:12.5px;color:var(--ink-3)}
+.mem .likes{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.mem .likes span{font-size:12px;color:var(--rose-deep);background:var(--sakura-tint);border-radius:999px;padding:3px 10px}
+.mem q{display:block;margin-top:12px;font-size:14px;line-height:1.85;color:var(--ink-2);quotes:none}
+.mem-note{margin-top:22px;font-size:12px;color:var(--ink-3);line-height:1.8}
 /* steps */
 .steps{margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 24px 26px;position:relative}
@@ -290,6 +304,19 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
   </div>
 </section>
 
+<section class="band members" id="members" hidden>
+  <div class="inner">
+    <p class="sec-label">Hosts</p>
+    <h2 class="ja">こんな人が、待っています。</h2>
+    <h2 class="zh" lang="zh-Hant">等你來認識的朋友。</h2>
+    <p class="sub ja">運営との面談・本人確認が済み、掲載に同意した方をご紹介しています。</p>
+    <p class="sub zh" lang="zh-Hant">以下是已完成面談與身分確認，並同意刊登的朋友。</p>
+    <div class="mem-grid" id="memGrid"></div>
+    <p class="mem-note ja">※ 連絡先は載せていません。ご紹介は、登録後に運営からおつなぎします。</p>
+    <p class="mem-note zh" lang="zh-Hant">※ 不刊登聯絡方式。登記後，將由營運團隊為您介紹。</p>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="inner">
     <p class="sec-label">How it works</p>
@@ -376,6 +403,22 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
   }
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.set); if(history.replaceState) history.replaceState(null,"",b.dataset.set==="zh"?"#zh":"#ja");}));
   setLang(location.hash==="#zh"?"zh":"ja");
+  // 登録者の紹介（members.json に書いた人だけ表示。0人なら欄ごと隠す）
+  const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch("members.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(list=>{
+    list=(Array.isArray(list)?list:[]).filter(m=>m&&m.name&&m.photo);
+    if(!list.length) return;
+    document.getElementById("memGrid").innerHTML=list.map(m=>{
+      const tw=m.country==="tw";
+      const mark=`<span class="mark ${tw?"u":"s"}">${tw?"梅":"桜"}</span>`;
+      const likes=(l)=>(l||[]).map(x=>`<span>${esc(x)}</span>`).join("");
+      return `<article class="mem"><img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
+        <div class="t"><div class="who">${mark}<span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}</span></div>
+        <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
+        <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q></div></article>`;
+    }).join("");
+    document.getElementById("members").hidden=false;
+  }).catch(()=>{});
 }
 </script>
 </body>
