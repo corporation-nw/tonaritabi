@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja" data-l="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会いたい人を探す ｜ おたがいさま（となり旅）</title>
+<meta name="description" content="おたがいさまの登録者を、旅先・好きなこと・性格の相性から探せます。尋找想認識的朋友。">
+<meta name="theme-color" content="#fcf6f5">
+<link rel="canonical" href="https://cnw2026.com/tonaritabi/otagaisama/find.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="となり旅 by NW">
+<meta property="og:url" content="https://cnw2026.com/tonaritabi/otagaisama/find.html">
+<meta property="og:title" content="会いたい人を探す ｜ おたがいさま">
+<meta property="og:description" content="旅先・好きなこと・性格の相性から、会いたい人を探せます。找到想認識的朋友。">
+<meta property="og:image" content="https://cnw2026.com/tonaritabi/otagaisama/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/js/analytics.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Serif+TC:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="otg.css">
+<style>
+.hd{position:static;padding:22px max(6vw,20px)}
+.find-top{padding-top:28px;padding-bottom:40px}
+.panel{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px 30px}
+.panel + .panel{margin-top:20px}
+.panel h3{font-family:var(--mincho);font-size:19px;letter-spacing:.06em;display:flex;align-items:center;gap:12px}
+html[data-l="zh"] .panel h3{font-family:var(--mincho-tc)}
+.panel h3 small{font-family:var(--latin);font-style:italic;font-size:15px;color:var(--ink-3);font-weight:500}
+.panel .hint{margin-top:6px;font-size:13px;color:var(--ink-3);line-height:1.8}
+.fld{margin-top:20px}
+.fld > p{font-size:13px;color:var(--ink-2);margin-bottom:8px;font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{font:inherit;font-size:13.5px;color:var(--ink-2);background:var(--bg);border:1px solid #e6cfd6;border-radius:999px;padding:7px 15px;cursor:pointer}
+.pills button[aria-pressed="true"]{color:#fff;background:var(--rose);border-color:var(--rose)}
+.kw{width:100%;max-width:420px;font:inherit;font-size:15px;padding:11px 16px;border:1px solid #e6cfd6;border-radius:999px;background:var(--bg);color:var(--ink)}
+.kw:focus{outline:2px solid var(--sakura);outline-offset:1px}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:6px 48px}
+.qa{margin-top:16px}
+.qa .q{font-size:13px;color:var(--ink-2)}
+.qa .row{margin-top:6px;display:grid;grid-template-columns:100px minmax(150px,1fr) 100px;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);line-height:1.4}
+.qa .row span:last-child{text-align:right}
+.qa .pick{position:relative;display:flex;justify-content:space-between;align-items:center;height:30px}
+.qa .pick::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#f0dde3}
+.qa .pick button{position:relative;width:18px;height:18px;border-radius:50%;border:0;background:#f0dde3;cursor:pointer;padding:0}
+.qa .pick button:hover{background:#e9c3cf}
+.qa .pick button[aria-pressed="true"]{width:26px;height:26px;background:var(--rose);box-shadow:0 0 0 4px rgba(225,138,160,.25)}
+.reset{margin-top:18px;font:inherit;font-size:13px;color:var(--ink-3);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.res-head{margin-top:44px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.res-head h3{font-family:var(--mincho);font-size:22px;letter-spacing:.06em}
+html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
+.res-head .cnt{font-size:13px;color:var(--ink-3)}
+.mem-grid{margin-top:22px}
+.mem{position:relative}
+.match{position:absolute;top:14px;left:14px;z-index:1;background:rgba(255,252,251,.94);border-radius:16px;padding:8px 14px;box-shadow:0 4px 14px rgba(46,35,40,.12)}
+.match b{display:block;font-family:var(--latin);font-size:26px;line-height:1;color:var(--rose-deep)}
+.match small{font-size:11px;color:var(--ink-3)}
+.why{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.why span{font-size:12px;color:#fff;background:var(--rose);border-radius:999px;padding:3px 10px}
+.empty{margin-top:22px;background:var(--paper);border:1px dashed #e6cfd6;border-radius:22px;padding:30px;text-align:center;color:var(--ink-2);line-height:1.9}
+.empty .btn{margin-top:16px}
+@media (max-width:640px){ .panel{padding:22px 18px} .qa .row{grid-template-columns:76px 1fr 76px;font-size:11.5px} }
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="./"><span class="name">おたがいさま</span><span class="by">by Tonaritabi</span></a>
+  <nav class="nav" aria-label="ページ内リンク">
+    <a href="./" class="ja js-home">トップへ</a><a href="./#zh" class="zh js-home" lang="zh-Hant">回首頁</a>
+    <span class="lang" role="group" aria-label="言語 / 語言"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="zh" aria-pressed="false" lang="zh-Hant">繁體中文</button></span>
+  </nav>
+</header>
+
+<main class="band find-top">
+  <div class="inner">
+    <p class="sec-label">Find &amp; Match</p>
+    <h2 class="ja">会いたい人を、探す。</h2>
+    <h2 class="zh" lang="zh-Hant">找到想認識的朋友。</h2>
+    <p class="sub ja">旅先や好きなことで探せます。下の5つの質問に答えると、性格の相性が近い順に並びます（オススメ）。</p>
+    <p class="sub zh" lang="zh-Hant">可以依旅行目的地和興趣搜尋。回答下方5個問題，就會依個性的契合度排序（推薦）。</p>
+
+    <section class="panel" aria-labelledby="h-search">
+      <h3 id="h-search"><span class="ja">条件で探す</span><span class="zh" lang="zh-Hant">依條件搜尋</span><small>Search</small></h3>
+      <div class="fld"><p class="ja">どこを旅したい？</p><p class="zh" lang="zh-Hant">想去哪裡旅行？</p>
+        <div class="pills" id="dest">
+          <button type="button" data-v="" aria-pressed="true"><span class="ja">どちらでも</span><span class="zh" lang="zh-Hant">都可以</span></button>
+          <button type="button" data-v="jp" aria-pressed="false"><span class="ja">日本（桜の人）</span><span class="zh" lang="zh-Hant">日本（櫻的朋友）</span></button>
+          <button type="button" data-v="tw" aria-pressed="false"><span class="ja">台湾（梅の人）</span><span class="zh" lang="zh-Hant">台灣（梅的朋友）</span></button>
+        </div></div>
+      <div class="fld"><p class="ja">好きなこと（いくつでも）</p><p class="zh" lang="zh-Hant">喜歡的事（可複選）</p><div class="pills" id="ints"></div></div>
+      <div class="fld"><p class="ja">地域・キーワード</p><p class="zh" lang="zh-Hant">地區・關鍵字</p>
+        <input class="kw" id="kw" type="search" autocomplete="off" placeholder="例：関東、鎌倉、台北、温泉"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-match">
+      <h3 id="h-match"><span class="ja">相性で選ぶ（オススメ）</span><span class="zh" lang="zh-Hant">依個性推薦</span><small>Match</small></h3>
+      <p class="hint ja">あなたに近いところを押してください。答えた質問だけで相性を計算します。答えた内容は、このページの中だけで使い、送信や保存はしません。</p>
+      <p class="hint zh" lang="zh-Hant">請點選最接近您的位置，只會用您回答的問題計算契合度。回答內容只在本頁使用，不會傳送或儲存。</p>
+      <div class="qs" id="qs"></div>
+      <button type="button" class="reset" id="reset"><span class="ja">条件をすべてクリア</span><span class="zh" lang="zh-Hant">清除所有條件</span></button>
+    </section>
+
+    <div class="res-head"><h3><span class="ja" id="resJa">登録している人</span><span class="zh" lang="zh-Hant" id="resZh">已登記的朋友</span></h3><span class="cnt" id="cnt"></span></div>
+    <div class="mem-grid" id="memGrid"></div>
+    <div class="empty" id="empty" hidden>
+      <p class="ja">条件に合う人が、まだ見つかりませんでした。<br>条件を減らすか、LINEで登録して運営からの紹介をお待ちください。</p>
+      <p class="zh" lang="zh-Hant">目前還沒有符合條件的朋友。<br>請減少條件，或用LINE登記，等待營運團隊為您介紹。</p>
+      <a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja&amp;form=3a4e02b7-5c29-4c48-af55-c3487ec04024"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a>
+    </div>
+    <p class="mem-note ja">※ 「この人に会いたい」を押すと、となり旅の公式LINEに申請のメッセージが入ります。申請は、登録と運営との面談が済んだ方から受け付けます。相性は、本人が登録フォームで答えた内容から計算した目安です。</p>
+    <p class="mem-note zh" lang="zh-Hant">※ 按下「想認識這位朋友」，就會在「となり旅」官方LINE輸入申請訊息。申請需先完成登記與營運團隊面談。契合度是依本人在登記表單中的回答計算的參考值。</p>
+    <dialog class="md" id="memDlg" aria-label="プロフィール"><button class="x" type="button" aria-label="閉じる">×</button><div id="memBody"></div></dialog>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="inner">
+    <p>おたがいさま ― となり旅の相互おもてなしプログラム<br>運営：有限会社シン・ワールド（Corporation NW）</p>
+    <p><a href="https://cnw2026.com/tonaritabi/">となり旅 by NW</a>　<a href="https://cnw2026.com/privacy/">プライバシーポリシー</a><br>※交流は無料です。旅行の予約・手配は受け付けていません。</p>
+  </div>
+</footer>
+
+<script src="members.js"></script>
+<script>
+{
+  const LINKS={ja:"https://line.cnw2026.com/auth/line?ref=otg_lp_ja&form=3a4e02b7-5c29-4c48-af55-c3487ec04024",zh:"https://line.cnw2026.com/auth/line?ref=otg_lp_zh&form=ec775e3f-b403-465c-8c65-d0c08ca7b19b"};
+  const root=document.documentElement, $=id=>document.getElementById(id), esc=OTG.esc;
+  const kw=$("kw");
+  function setLang(l){
+    root.dataset.l=l; root.lang=l==="zh"?"zh-Hant":"ja";
+    document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===l)));
+    document.querySelectorAll(".js-line").forEach(a=>a.href=LINKS[l]);
+    kw.placeholder=l==="zh"?"例：關東、台北、溫泉":"例：関東、鎌倉、台北、温泉";
+  }
+  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.set); if(history.replaceState) history.replaceState(null,"",b.dataset.set==="zh"?"#zh":"#ja"); render();}));
+  setLang(location.hash==="#zh"?"zh":"ja");
+
+  // 登録フォームの「好きなこと」と同じ選択肢
+  const INT=[["グルメ","美食"],["温泉","溫泉"],["ランニング","跑步"],["写真","攝影"],["歴史・寺社","歷史・寺廟"],["夜の街歩き","夜間散步"],["自然・山","自然・登山"],["お茶・カフェ","茶・咖啡"],["ビジネス視察","商務參訪"],["アニメ・サブカル","動漫・次文化"],["釣り","釣魚"],["ゴルフ","高爾夫"],["買い物","購物"],["お酒・居酒屋","小酌・居酒屋"],["家族連れ・子ども","親子・帶小孩"]];
+  const st={dest:"",ints:new Set(),kw:"",p:{}};
+  $("ints").innerHTML=INT.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="ja">${x[0]}</span><span class="zh" lang="zh-Hant">${x[1]}</span></button>`).join("");
+  $("qs").innerHTML=OTG.AX.map(a=>`<div class="qa" data-k="${a[0]}"><p class="q ja">${a[1]}</p><p class="q zh" lang="zh-Hant">${a[4]}</p>
+    <div class="row"><span><span class="ja">${a[2]}</span><span class="zh" lang="zh-Hant">${a[5]}</span></span><span class="pick">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="false" aria-label="${n}"></button>`).join("")}</span><span><span class="ja">${a[3]}</span><span class="zh" lang="zh-Hant">${a[6]}</span></span></div></div>`).join("");
+
+  $("dest").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; st.dest=b.dataset.v; $("dest").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); render();});
+  $("ints").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const i=+b.dataset.i; st.ints.has(i)?st.ints.delete(i):st.ints.add(i); b.setAttribute("aria-pressed",String(st.ints.has(i))); render();});
+  kw.addEventListener("input",()=>{st.kw=kw.value.trim().toLowerCase(); render();});
+  $("qs").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const k=b.closest(".qa").dataset.k, v=+b.dataset.v;
+    if(st.p[k]===v) delete st.p[k]; else st.p[k]=v;
+    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.v===st.p[k]))); render();});
+  $("reset").addEventListener("click",()=>{st.dest="";st.ints.clear();st.kw="";st.p={};kw.value="";
+    document.querySelectorAll("#dest button").forEach((x,i)=>x.setAttribute("aria-pressed",String(i===0)));
+    document.querySelectorAll("#ints button,#qs button").forEach(x=>x.setAttribute("aria-pressed","false")); render();});
+
+  // その人の「好きなこと」（members.json の int。無ければ likes_ja から推測）
+  const intsOf=m=>{const out=new Set(); INT.forEach((x,i)=>{ if((m.int||[]).includes(x[0])) out.add(i); });
+    if(!m.int) (m.likes_ja||[]).forEach(l=>INT.forEach((x,i)=>{ if(l.includes(x[0])||x[0].includes(l)) out.add(i); })); return out;};
+  // 相性：性格（答えた質問だけ）6割＋好きなこと4割
+  function score(m){
+    const zh=root.dataset.l==="zh", why=[];
+    const keys=OTG.AX.filter(a=>st.p[a[0]]&&m.p&&m.p[a[0]]);
+    let ps=null, is=null;
+    if(keys.length){ ps=1-keys.reduce((s,a)=>s+Math.abs(st.p[a[0]]-m.p[a[0]]),0)/keys.length/4;
+      keys.forEach(a=>{const u=st.p[a[0]], v=m.p[a[0]]; if(Math.abs(u-v)<=1&&v!==3&&u!==3&&(u<3)===(v<3)) why.push(zh?"都是"+(v<3?a[5]:a[6]):"どちらも"+(v<3?a[2]:a[3]));}); }
+    if(st.ints.size){ const mi=intsOf(m), both=[...st.ints].filter(i=>mi.has(i)); is=Math.min(1,both.length/Math.min(st.ints.size,3));
+      both.forEach(i=>why.push(zh?"都喜歡"+INT[i][1]:INT[i][0]+"好き同士")); }
+    if(ps===null&&is===null) return null;
+    const s=ps===null?is:is===null?ps:ps*.6+is*.4;
+    return {pct:Math.round(s*100),why};
+  }
+  let all=[], shown=[];
+  function render(){
+    const zh=root.dataset.l==="zh";
+    let list=all.filter(m=>{
+      if(st.dest&&m.country!==st.dest) return false;
+      if(st.ints.size){const mi=intsOf(m); if(![...st.ints].some(i=>mi.has(i))) return false;}
+      if(st.kw){const hay=[m.name,m.area_ja,m.area_zh,m.say_ja,m.say_zh,...(m.likes_ja||[]),...(m.likes_zh||[])].join(" ").toLowerCase(); if(!hay.includes(st.kw)) return false;}
+      return true;}).map(m=>({m,s:score(m)}));
+    const ranked=list.some(x=>x.s);
+    if(ranked) list.sort((a,b)=>(b.s?b.s.pct:-1)-(a.s?a.s.pct:-1));
+    shown=list.map(x=>x.m);
+    $("resJa").textContent=ranked?"相性の近い順":"登録している人"; $("resZh").textContent=ranked?"依契合度排序":"已登記的朋友";
+    $("cnt").textContent=zh?`${list.length} 位`:`${list.length}人`;
+    $("memGrid").innerHTML=list.map((x,i)=>{
+      const badge=x.s?`<div class="match"><b>${x.s.pct}<span style="font-size:15px">%</span></b><small class="ja">相性</small><small class="zh" lang="zh-Hant">契合度</small></div>`:"";
+      let h=OTG.card(x.m,i,badge);
+      if(x.s&&x.s.why.length) h=h.replace('<div class="acts">',`<div class="why">${x.s.why.map(w=>`<span>${esc(w)}</span>`).join("")}</div><div class="acts">`);
+      return h;}).join("");
+    $("memGrid").hidden=!list.length; $("empty").hidden=!!list.length;
+  }
+  OTG.load().then(l=>{all=l; render();});
+  OTG.bindGrid($("memGrid"),()=>shown);
+}
+</script>
+</body>
+</html>
