@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja" data-l="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おたがいさま ｜ となり旅の相互おもてなしプログラム</title>
+<meta name="description" content="日本と台湾の人が、お互いの街のホストになる。案内した人が、次は案内してもらえる交流プログラムです。登録・交流は無料。">
+<meta name="theme-color" content="#fcf6f5">
+<link rel="canonical" href="https://cnw2026.com/tonaritabi/otagaisama/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="となり旅 by NW">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:url" content="https://cnw2026.com/tonaritabi/otagaisama/">
+<meta property="og:title" content="おたがいさま ｜ 案内した人が、次は案内してもらえる。">
+<meta property="og:description" content="日本と台湾の人が、お互いの街のホストになる交流プログラム。這次你帶我玩，下次換我帶你。登録・交流は無料。">
+<meta property="og:image" content="https://cnw2026.com/tonaritabi/otagaisama/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/js/analytics.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Serif+TC:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 旅の雑誌のように静かで上質。言葉は短く、余白で語る
+IDEA: 桜（日本）と梅（台湾）が行き来する、春の往復書簡
+PICTURE: 富士山と桜・梅の動く背景、交流の場面写真
+COLOUR and TYPE: 桜色の紙・墨・深いローズ、梅の紅。明朝の見出しとゴシックの本文
+LAYOUT: 全幅の帯を重ね、日本と台湾を左右に置いて対にする
+*/
+:root{
+  --bg:#fcf6f5; --paper:#fffcfb; --ink:#2e2328; --ink-2:#5c4c53; --ink-3:#8c7b82; --line:#efdfe0;
+  --rose:#c0607a; --rose-deep:#8e3b5b; --sakura:#e18aa0; --sakura-tint:#f8e1e5; --ume:#c8456a; --line-green:#06c755;
+  --mincho:'Shippori Mincho B1','Hiragino Mincho ProN',serif;
+  --mincho-tc:'Noto Serif TC','Songti TC',serif;
+  --sans:'Zen Kaku Gothic New','Hiragino Sans',sans-serif;
+  --sans-tc:'Noto Sans TC','PingFang TC',sans-serif;
+  --latin:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box;min-width:0} html,body{margin:0} html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0} a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+[lang="zh-Hant"]{font-family:var(--sans-tc)}
+html[data-l="zh"] .ja{display:none!important} html[data-l="ja"] .zh{display:none!important}
+
+/* header */
+.hd{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:28px 56px;z-index:5}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand .name{font-family:var(--mincho);font-size:22px;font-weight:700;letter-spacing:.12em}
+.brand .by{font-family:var(--latin);font-style:italic;font-size:15px;color:var(--ink-3)}
+.nav{display:flex;gap:26px;font-size:13px;align-items:center;background:rgba(255,252,251,.85);border-radius:999px;padding:8px 8px 8px 26px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
+.lang button{border:0;background:none;font:inherit;font-size:12.5px;padding:7px 14px;color:var(--ink-3);cursor:pointer;min-height:34px}
+.lang button[aria-pressed="true"]{background:var(--rose-deep);color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:100vh;overflow:hidden;background:#f3dfe3}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.veil{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(252,246,245,.93) 0%,rgba(252,246,245,.82) 34%,rgba(252,246,245,.4) 54%,rgba(252,246,245,0) 72%)}
+.copy{position:relative;z-index:3;padding:190px 0 120px 56px;max-width:680px}
+.eyebrow{font-family:var(--latin);font-style:italic;font-size:18px;color:var(--rose);letter-spacing:.04em;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--rose)}
+h1{margin-top:26px;font-family:var(--mincho);font-weight:700;font-size:50px;line-height:1.5;letter-spacing:.05em;white-space:nowrap}
+h1 .zh2{display:block;margin-top:14px;font-family:var(--mincho-tc);font-size:31px;font-weight:500;color:var(--rose-deep);letter-spacing:.06em}
+.lead{margin-top:30px;font-size:15.5px;line-height:2.1;color:var(--ink-2);letter-spacing:.04em}
+.lead .tc{display:block;font-family:var(--sans-tc);font-size:14.5px;color:var(--ink-3)}
+.cta{margin-top:38px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--line-green);color:#fff;border-radius:999px;padding:16px 30px;font-size:15px;font-weight:500;letter-spacing:.04em;min-height:52px}
+.btn:hover{filter:brightness(.95)} .btn:focus-visible,.lang button:focus-visible,summary:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+.btn small{font-family:var(--sans-tc);font-size:12px;opacity:.92;border-left:1px solid rgba(255,255,255,.5);padding-left:12px}
+.note{font-size:12px;color:var(--ink-2);line-height:1.8}
+
+/* common */
+.band{padding:clamp(72px,9vw,128px) max(6vw,20px)}
+.inner{max-width:1180px;margin:0 auto}
+.sec-label{font-family:var(--latin);font-style:italic;font-size:17px;color:var(--rose);display:flex;align-items:center;gap:12px}
+.sec-label::before{content:"";width:32px;height:1px;background:var(--rose)}
+h2{margin-top:16px;font-family:var(--mincho);font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.5;letter-spacing:.05em;text-wrap:balance;word-break:auto-phrase}
+html[data-l="zh"] h2{font-family:var(--mincho-tc)}
+.sub{margin-top:18px;font-size:15.5px;line-height:2;color:var(--ink-2);max-width:640px}
+.mark{display:inline-block;font-family:var(--mincho);font-size:12px;color:#fff;border-radius:999px;padding:2px 9px;vertical-align:2px}
+.mark.s{background:var(--sakura)} .mark.u{background:var(--ume);font-family:var(--mincho-tc)}
+.imgnote{margin-top:14px;font-size:11.5px;color:var(--ink-3)}
+
+/* concept */
+.concept{background:var(--paper)}
+.compare{margin-top:56px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
+.plain{color:var(--ink-3);border-right:1px solid var(--line);padding:8px 40px 8px 0}
+.plain .en{font-family:var(--latin);font-style:italic;font-size:15px}
+.plain h3{margin-top:6px;font-family:var(--mincho);font-size:20px;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
+html[data-l="zh"] .plain h3{font-family:var(--mincho-tc)}
+.plain svg{display:block;width:100%;max-width:260px;height:auto;margin:22px 0 16px}
+.plain p{font-size:14px;line-height:1.9}
+.ring{text-align:center}
+.ring svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.ring svg text{font-family:var(--sans)}
+.ring .serif{font-family:var(--mincho)}
+.ring .lt{font-family:var(--latin);font-style:italic}
+html[data-l="zh"] .ring text.zh{font-family:var(--sans-tc)}
+.ring .spin{transform-origin:260px 230px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring p.cap{margin-top:10px;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+/* day */
+.days{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}
+.side h3{display:flex;align-items:center;gap:12px;font-family:var(--mincho);font-size:22px;letter-spacing:.06em}
+html[data-l="zh"] .side h3{font-family:var(--mincho-tc)}
+.side h3 small{font-family:var(--latin);font-style:italic;font-size:15px;color:var(--ink-3);font-weight:500}
+.scene{margin-top:22px;display:grid;gap:20px}
+.card{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(142,59,91,.10)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .t{padding:18px 22px 22px}
+.card .time{font-family:var(--latin);font-style:italic;font-size:15px;color:var(--rose)}
+.card h4{margin:4px 0 6px;font-family:var(--mincho);font-size:18px;letter-spacing:.04em}
+html[data-l="zh"] .card h4{font-family:var(--mincho-tc)}
+.card p{font-size:14px;line-height:1.85;color:var(--ink-2)}
+
+/* circle */
+.circle{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.circle::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(46,35,40,.72) 0%,rgba(46,35,40,.2) 55%,rgba(46,35,40,0) 100%)}
+.circle .inner{position:relative;z-index:1;width:100%;padding:0 max(6vw,20px) 56px}
+.circle h2{color:#fff;margin:0}
+.circle p{margin-top:14px;font-size:15.5px;line-height:1.9;max-width:620px}
+.circle .imgnote{color:rgba(255,255,255,.8)}
+
+/* steps */
+.steps{margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 24px 26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--latin);font-size:46px;line-height:1;color:var(--sakura)}
+.step h3{margin-top:12px;font-size:16px;font-weight:500;line-height:1.6}
+.step p{margin-top:8px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.steps-cta{margin-top:40px;display:flex;justify-content:center}
+
+/* safety */
+.safety{background:var(--paper)}
+.safe-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.safe{padding:26px 24px;border-top:1px solid var(--sakura)}
+.safe h3{font-family:var(--mincho);font-size:18px;line-height:1.6;letter-spacing:.04em}
+html[data-l="zh"] .safe h3{font-family:var(--mincho-tc)}
+.safe p{margin-top:10px;font-size:14px;line-height:1.9;color:var(--ink-2)}
+
+/* faq */
+.faq-list{margin-top:44px;max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-size:16px;font-weight:500;line-height:1.6;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
+
+/* final */
+.final{position:relative;text-align:center;overflow:hidden;background:var(--sakura-tint)}
+.final .petals{position:absolute;inset:0;pointer-events:none}
+.final h2{margin-top:0}
+.final .sub{margin:18px auto 0}
+.final .cta{justify-content:center}
+
+/* footer */
+.ft{padding:44px max(6vw,20px);background:#2e2328;color:#d9cdd1;font-size:12.5px;line-height:1.9}
+.ft .inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:900px){
+  .hd{padding:18px 20px} .nav{background:none;padding:0} .nav a{display:none}
+  .brand{gap:8px} .brand .name{font-size:19px;letter-spacing:.08em} .brand .by{font-size:13px;white-space:nowrap}
+  .veil{background:linear-gradient(180deg,rgba(252,246,245,.94) 0%,rgba(252,246,245,.88) 52%,rgba(252,246,245,.2) 74%,rgba(252,246,245,0) 100%)}
+  .hero{min-height:860px} .bg{object-position:62% center}
+  .copy{padding:110px 22px 80px;max-width:none}
+  h1{font-size:29px;letter-spacing:.03em;white-space:normal} h1 .zh2{font-size:21px;letter-spacing:.03em}
+  .eyebrow{font-size:15px} .lead{font-size:14.5px}
+  .compare,.days{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .safe-grid{grid-template-columns:minmax(0,1fr)}
+  .plain{border-right:0;border-bottom:1px solid var(--line);padding:0 0 32px}
+}
+@media (max-width:520px){ .steps{grid-template-columns:minmax(0,1fr)} .lang button{padding:6px 10px;font-size:11.5px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .ring .spin{animation:none} .bg{display:none} .hero{background:url(media/hero-bg2-poster.jpg) center/cover} }
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="#top" id="top"><span class="name">おたがいさま</span><span class="by">by Tonaritabi</span></a>
+  <nav class="nav" aria-label="ページ内リンク">
+    <a href="#concept" class="ja">しくみ</a><a href="#concept" class="zh" lang="zh-Hant">計畫介紹</a>
+    <a href="#safety" class="ja">安心のために</a><a href="#safety" class="zh" lang="zh-Hant">安心保障</a>
+    <a href="#faq" class="ja">よくある質問</a><a href="#faq" class="zh" lang="zh-Hant">常見問題</a>
+    <span class="lang" role="group" aria-label="言語 / 語言"><button type="button" data-set="ja" aria-pressed="true">日本語</button><button type="button" data-set="zh" aria-pressed="false" lang="zh-Hant">繁體中文</button></span>
+  </nav>
+</header>
+
+<section class="hero">
+  <video class="bg" autoplay muted loop playsinline poster="media/hero-bg2-poster.jpg" aria-hidden="true"><source src="media/hero-bg2.mp4" type="video/mp4"></video>
+  <div class="veil"></div>
+  <div class="copy">
+    <p class="eyebrow">Japan ⇄ Taiwan, hosting each other</p>
+    <h1>案内した人が、<br>次は案内してもらえる。<span class="zh2" lang="zh-Hant">這次你帶我玩，下次換我帶你。</span></h1>
+    <p class="lead">日本と台湾の人が、お互いの街のホストになる。<br>観光地のひとつ向こうにある、ふだんの暮らしを案内し合う交流です。<span class="tc" lang="zh-Hant">日本與台灣的朋友，互相當彼此城市的主人。</span></p>
+    <div class="cta">
+      <a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja">LINEで登録する<small lang="zh-Hant">用LINE登記</small></a>
+      <p class="note">登録・交流は無料です<br><span lang="zh-Hant">登記與交流免費</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band concept" id="concept">
+  <div class="inner">
+    <p class="sec-label">About</p>
+    <h2 class="ja">お客さんとガイドではなく、<br>お互いがホスト。</h2>
+    <h2 class="zh" lang="zh-Hant">不是遊客與導遊，<br>而是彼此的主人。</h2>
+    <p class="sub ja">プロのガイドによる案内は「仕事」。おたがいさまは「交流」です。日本の人が台湾の人を迎え、次は台湾の人が日本の人を迎えます。恋愛ではなく、趣味や地域の交流が目的です。ガイドのお仕事をしている方も、ひとりのホストとして歓迎します。</p>
+    <p class="sub zh" lang="zh-Hant">專業導遊的帶路是「工作」，「おたがいさま」則是「交流」。這次由日本朋友接待台灣朋友，下次換台灣朋友接待日本朋友。本計畫以興趣與在地交流為目的，並非交友聯誼。從事導遊工作的朋友，也非常歡迎以一位主人的身分加入。</p>
+    <div class="compare">
+      <div class="plain">
+        <p class="en">Guided tour</p>
+        <h3 class="ja">ガイドツアーは、プロの仕事。</h3><h3 class="zh" lang="zh-Hant">導覽行程，是專業的工作。</h3>
+        <svg viewBox="0 0 260 70" aria-hidden="true"><circle cx="24" cy="30" r="18" fill="#e3d8dc"/><circle cx="236" cy="30" r="18" fill="#e3d8dc"/><path d="M50 30H206" stroke="#cbbdc2" stroke-width="1.4"/><path d="M199 24l8 6-8 6" fill="none" stroke="#cbbdc2" stroke-width="1.4"/>
+          <text class="ja" x="24" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">旅行者</text><text class="ja" x="236" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">ガイド</text><text class="ja" x="128" y="22" text-anchor="middle" font-size="11" fill="#a99aa0">料金</text>
+          <text class="zh" x="24" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">旅客</text><text class="zh" x="236" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">導遊</text><text class="zh" x="128" y="22" text-anchor="middle" font-size="11" fill="#a99aa0">費用</text></svg>
+        <p class="ja">旅行者が料金を払い、プロのガイドが責任を持って案内します。おたがいさまは、それとは別の、友人どうしの交流です。</p>
+        <p class="zh" lang="zh-Hant">旅客付費，由專業導遊負責帶路。「おたがいさま」則是另一種，朋友之間的交流。</p>
+      </div>
+      <div class="ring">
+        <svg viewBox="0 0 520 460" role="img" aria-labelledby="ringT"><title id="ringT">日本の人と台湾の人が、迎える側と迎えられる側を交代しながらめぐる輪</title>
+          <circle cx="260" cy="230" r="150" fill="none" stroke="#f8e1e5" stroke-width="22"/>
+          <g class="spin"><circle cx="260" cy="230" r="150" fill="none" stroke="#efc9d2" stroke-width="1" stroke-dasharray="1 9"/></g>
+          <path d="M132 152 A150 150 0 0 1 388 152" fill="none" stroke="#e18aa0" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <path d="M378 138 l12 14 -18 3" fill="none" stroke="#e18aa0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M388 308 A150 150 0 0 1 132 308" fill="none" stroke="#c8456a" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <path d="M142 322 l-12 -14 18 -3" fill="none" stroke="#c8456a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="110" cy="230" r="42" fill="#e18aa0"/><text class="serif" x="110" y="240" text-anchor="middle" font-size="28" fill="#fff">桜</text>
+          <circle cx="410" cy="230" r="42" fill="#c8456a"/><text x="410" y="240" text-anchor="middle" font-size="28" fill="#fff" style="font-family:var(--mincho-tc)">梅</text>
+          <text class="ja" x="110" y="298" text-anchor="middle" font-size="14" fill="#5c4c53">日本の人</text><text class="zh" x="110" y="298" text-anchor="middle" font-size="14" fill="#5c4c53">日本朋友</text>
+          <text class="ja" x="410" y="298" text-anchor="middle" font-size="14" fill="#5c4c53">台湾の人</text><text class="zh" x="410" y="298" text-anchor="middle" font-size="14" fill="#5c4c53">台灣朋友</text>
+          <text class="ja" x="260" y="52" text-anchor="middle" font-size="15" fill="#c0607a">今回は、日本で迎える</text><text class="zh" x="260" y="52" text-anchor="middle" font-size="15" fill="#c0607a">這次，在日本當主人</text>
+          <text class="ja" x="260" y="424" text-anchor="middle" font-size="15" fill="#8e3b5b">次は、台湾で迎えられる</text><text class="zh" x="260" y="424" text-anchor="middle" font-size="15" fill="#8e3b5b">下次，到台灣當客人</text>
+          <text class="serif" x="260" y="234" text-anchor="middle" font-size="24" fill="#2e2328" letter-spacing="2">おたがいさま</text>
+          <text class="lt" x="260" y="262" text-anchor="middle" font-size="16" fill="#8c7b82">and around again</text>
+        </svg>
+        <p class="cap ja">迎える側と迎えられる側が、交代しながらめぐる。交流は無料です。</p>
+        <p class="cap zh" lang="zh-Hant">主人與客人輪流交換，一圈又一圈。交流免費。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="day">
+  <div class="inner">
+    <p class="sec-label">A day of otagaisama</p>
+    <h2 class="ja">こんな一日を、つなぎます。</h2>
+    <h2 class="zh" lang="zh-Hant">我們想串起這樣的一天。</h2>
+    <p class="sub ja">ガイドブックに載っている場所より、地元の人がふだん行く場所へ。迎える人の「いつもの一日」が、そのまま旅になります。</p>
+    <p class="sub zh" lang="zh-Hant">比起旅遊書上的景點，更想去在地人平常會去的地方。主人的「日常的一天」，就是最好的旅程。</p>
+    <div class="days">
+      <div class="side">
+        <h3><span class="mark s">桜</span><span class="ja">日本で、迎える</span><span class="zh" lang="zh-Hant">在日本，當主人</span><small>Japan</small></h3>
+        <div class="scene">
+          <figure class="card"><img src="images/jp-onsen.jpg" alt="温泉街の石畳を、日本の人が台湾から来た家族を案内しながら歩く" loading="lazy">
+            <div class="t"><p class="time">7:30</p><h4 class="ja">湯けむりの温泉街を、朝の散歩</h4><h4 class="zh" lang="zh-Hant">清晨，在溫泉街散步</h4>
+            <p class="ja">地元の人だけが知る坂道と、朝いちばんの足湯へ。</p><p class="zh" lang="zh-Hant">走在地人才知道的坡道，去泡清晨的足湯。</p></div></figure>
+          <figure class="card"><img src="images/jp-croquette.jpg" alt="商店街の店先で、日本の人が台湾の友人にできたてのコロッケを手渡す" loading="lazy">
+            <div class="t"><p class="time">15:00</p><h4 class="ja">商店街で、揚げたてのコロッケ</h4><h4 class="zh" lang="zh-Hant">在商店街，吃剛炸好的可樂餅</h4>
+            <p class="ja">いつもの店で、いつもの味を一緒に。</p><p class="zh" lang="zh-Hant">在熟悉的店，一起嚐熟悉的味道。</p></div></figure>
+        </div>
+      </div>
+      <div class="side">
+        <h3><span class="mark u">梅</span><span class="ja">台湾で、迎えられる</span><span class="zh" lang="zh-Hant">在台灣，當客人</span><small>Taiwan</small></h3>
+        <div class="scene">
+          <figure class="card"><img src="images/tw-run.jpg" alt="台北の河川敷を、日本の人と台湾の人が並んで走る" loading="lazy">
+            <div class="t"><p class="time">6:30</p><h4 class="ja">河川敷を、一緒に朝ラン</h4><h4 class="zh" lang="zh-Hant">一起在河濱晨跑</h4>
+            <p class="ja">走り終えたら、そのまま朝ごはん屋へ。</p><p class="zh" lang="zh-Hant">跑完步，直接去早餐店。</p></div></figure>
+          <figure class="card"><img src="images/tw-breakfast.jpg" alt="台湾の朝ごはん屋で、台湾の人が日本の夫婦に豆漿と油條の食べ方を教える" loading="lazy">
+            <div class="t"><p class="time">7:30</p><h4 class="ja">豆漿と油條の、正しい食べ方</h4><h4 class="zh" lang="zh-Hant">豆漿配油條的道地吃法</h4>
+            <p class="ja">次に台湾へ来るときは、ひとりで頼めるように。</p><p class="zh" lang="zh-Hant">下次來台灣，就能自己點餐了。</p></div></figure>
+        </div>
+      </div>
+    </div>
+    <p class="imgnote ja">写真はイメージです（AIで作成）。</p><p class="imgnote zh" lang="zh-Hant">照片僅為示意（AI生成）。</p>
+  </div>
+</section>
+
+<section class="circle" aria-label="交流の輪">
+  <img src="images/circle-picnic.jpg" alt="公園の木陰で、年代のさまざまな日本と台湾の人たちが写真を見せ合って笑う" loading="lazy">
+  <div class="inner">
+    <h2 class="ja">年齢も、国も、こえて。</h2><h2 class="zh" lang="zh-Hant">跨越年齡，跨越國界。</h2>
+    <p class="ja">学生も、子育て中の人も、定年後の人も。好きなことが同じなら、すぐに友達になれます。</p>
+    <p class="zh" lang="zh-Hant">學生、正在育兒的人、退休族都歡迎。只要興趣相同，很快就能成為朋友。</p>
+    <p class="imgnote ja">写真はイメージです（AIで作成）。</p><p class="imgnote zh" lang="zh-Hant">照片僅為示意（AI生成）。</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="inner">
+    <p class="sec-label">How it works</p>
+    <h2 class="ja">LINEで友だち追加して、そのまま登録。</h2>
+    <h2 class="zh" lang="zh-Hant">加LINE好友，直接完成登記。</h2>
+    <div class="steps">
+      <div class="step"><h3 class="ja">LINEで友だち追加</h3><h3 class="zh" lang="zh-Hant">加LINE好友</h3><p class="ja">ボタンを押すと、となり旅の公式LINEが開きます。</p><p class="zh" lang="zh-Hant">按下按鈕，就會開啟「となり旅」官方LINE。</p></div>
+      <div class="step"><h3 class="ja">登録フォームに答える</h3><h3 class="zh" lang="zh-Hant">填寫登記表單</h3><p class="ja">好きなこと、案内できる地域、旅のスタイルなど。3分ほどです。</p><p class="zh" lang="zh-Hant">興趣、可以帶路的地區、旅行風格等，約3分鐘。</p></div>
+      <div class="step"><h3 class="ja">運営と面談</h3><h3 class="zh" lang="zh-Hant">與營運團隊面談</h3><p class="ja">オンラインで15分ほど。本人確認と、ご希望をうかがいます。</p><p class="zh" lang="zh-Hant">線上約15分鐘，確認身分並了解您的希望。</p></div>
+      <div class="step"><h3 class="ja">相性の合う人をご紹介</h3><h3 class="zh" lang="zh-Hant">為您介紹合得來的朋友</h3><p class="ja">好きなことや旅のスタイルが近い人を、運営がおつなぎします。</p><p class="zh" lang="zh-Hant">營運團隊會為您介紹興趣與旅行風格相近的朋友。</p></div>
+    </div>
+    <div class="steps-cta"><a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a></div>
+  </div>
+</section>
+
+<section class="band safety" id="safety">
+  <div class="inner">
+    <p class="sec-label">Safety</p>
+    <h2 class="ja">安心して会えることを、いちばん大切に。</h2>
+    <h2 class="zh" lang="zh-Hant">讓人安心見面，是我們最重視的事。</h2>
+    <div class="safe-grid">
+      <div class="safe"><h3 class="ja">運営が全員と面談します</h3><h3 class="zh" lang="zh-Hant">營運團隊與每位會員面談</h3><p class="ja">日本と台湾の運営チームが、登録したすべての人と面談し、本人確認をしてからご紹介します。</p><p class="zh" lang="zh-Hant">日本與台灣的營運團隊，會與每位登記者面談並確認身分後，才進行介紹。</p></div>
+      <div class="safe"><h3 class="ja">恋愛目的の利用はできません</h3><h3 class="zh" lang="zh-Hant">禁止以交友聯誼為目的</h3><p class="ja">趣味と地域の交流のための場です。目的が違うとわかった場合は、利用をお断りします。</p><p class="zh" lang="zh-Hant">這裡是興趣與在地交流的平台。若發現目的不符，將停止提供服務。</p></div>
+      <div class="safe"><h3 class="ja">はじめは人の多い場所で</h3><h3 class="zh" lang="zh-Hant">初次見面選在熱鬧的地方</h3><p class="ja">初めて会うときは、昼間の人の多い場所や、少人数のグループでの交流をおすすめしています。</p><p class="zh" lang="zh-Hant">初次見面時，建議選擇白天人多的地方，或以小團體方式交流。</p></div>
+      <div class="safe"><h3 class="ja">案内料のやりとりはしません</h3><h3 class="zh" lang="zh-Hant">不收付導覽費用</h3><p class="ja">登録も交流も無料です。交流の中では案内料の受け渡しをせず、ガイドのお仕事の依頼や営業もご遠慮いただいています。</p><p class="zh" lang="zh-Hant">登記與交流都免費。交流中不收付導覽費用，也請勿進行導遊工作的委託或招攬。</p></div>
+      <div class="safe"><h3 class="ja">日本と台湾に運営チーム</h3><h3 class="zh" lang="zh-Hant">日本與台灣都有營運團隊</h3><p class="ja">困ったときは、LINEのトークでいつでもご相談ください。日本語でも中国語でも大丈夫です。</p><p class="zh" lang="zh-Hant">遇到問題時，歡迎隨時透過LINE聊天室聯繫我們，日文或中文都可以。</p></div>
+      <div class="safe"><h3 class="ja">交流のあとに、ひとこと</h3><h3 class="zh" lang="zh-Hant">交流後，留下一句話</h3><p class="ja">会ったあとに、お互いの感想を運営にお寄せください。次のご紹介に役立てます。</p><p class="zh" lang="zh-Hant">見面後，歡迎告訴我們彼此的感想，幫助我們做更好的介紹。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="inner">
+    <p class="sec-label">FAQ</p>
+    <h2 class="ja">よくある質問</h2><h2 class="zh" lang="zh-Hant">常見問題</h2>
+    <div class="faq-list">
+      <details><summary class="ja">費用はかかりますか？</summary><summary class="zh" lang="zh-Hant">需要付費嗎？</summary>
+        <p class="ja">登録も交流も無料です。交流の中でかかる自分の食事代や交通費は、それぞれでお支払いください。</p><p class="zh" lang="zh-Hant">登記與交流都免費。交流時自己的餐費與交通費，請各自負擔。</p></details>
+      <details><summary class="ja">ツアーガイドの仕事をしています。登録できますか？</summary><summary class="zh" lang="zh-Hant">我是導遊，可以登記嗎？</summary>
+        <p class="ja">はい、歓迎します。土地の知識や案内の経験は、交流でも大きな力になります。ただし、おたがいさまの中での案内は無料の交流として行い、ガイドのお仕事の依頼や営業はご遠慮いただいています。</p><p class="zh" lang="zh-Hant">非常歡迎。您對在地的了解與帶路經驗，在交流中也會是很大的助力。不過在「おたがいさま」裡的帶路屬於免費交流，請勿進行導遊工作的委託或招攬。</p></details>
+      <details><summary class="ja">相手の言葉が話せなくても大丈夫ですか？</summary><summary class="zh" lang="zh-Hant">不會說對方的語言也可以嗎？</summary>
+        <p class="ja">大丈夫です。翻訳アプリを使いながら交流している人もいます。登録のときに話せる言葉を教えていただき、ご紹介の参考にします。</p><p class="zh" lang="zh-Hant">沒問題。也有人一邊使用翻譯App一邊交流。登記時請告訴我們您會說的語言，我們會作為介紹的參考。</p></details>
+      <details><summary class="ja">どんな人が登録できますか？</summary><summary class="zh" lang="zh-Hant">什麼樣的人可以登記？</summary>
+        <p class="ja">日本または台湾に住んでいて、地元を案内したい人、相手の国を訪ねてみたい人です。運営との面談と本人確認を受けていただきます。</p><p class="zh" lang="zh-Hant">住在日本或台灣、想帶朋友認識家鄉，或想造訪對方國家的人。登記後需接受營運團隊的面談與身分確認。</p></details>
+      <details><summary class="ja">旅行の予約や手配もしてもらえますか？</summary><summary class="zh" lang="zh-Hant">可以幫忙預約或安排旅遊嗎？</summary>
+        <p class="ja">おたがいさまは人と人をつなぐ交流のプログラムで、宿や交通の予約・手配は行っていません。旅行の手配は、ご自身でお願いします。</p><p class="zh" lang="zh-Hant">「おたがいさま」是串連人與人的交流計畫，不提供住宿或交通的預約與安排。旅遊安排請自行處理。</p></details>
+      <details><summary class="ja">登録した内容は、誰が見られますか？</summary><summary class="zh" lang="zh-Hant">登記的資料誰看得到？</summary>
+        <p class="ja">運営チームだけが見られます。ご紹介のときに相手へお伝えするのは、名前・地域・好きなことなど、交流に必要なことだけです。</p><p class="zh" lang="zh-Hant">只有營運團隊看得到。介紹時只會告訴對方姓名、地區、興趣等交流所需的資訊。</p></details>
+      <details><summary class="ja">案内する側だけ、される側だけでも参加できますか？</summary><summary class="zh" lang="zh-Hant">可以只當主人，或只當客人嗎？</summary>
+        <p class="ja">はい。まずはどちらか一方からでも大丈夫です。「次は自分の番」と思えたときに、反対の立場も楽しんでみてください。</p><p class="zh" lang="zh-Hant">可以。先從其中一方開始也沒問題。等您覺得「下次換我了」，再體驗另一種角色吧。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <svg class="petals" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#eba3b5" opacity=".8"><path transform="translate(140 90) rotate(20) scale(2.4)" d="M0 12 C -9 6, -11 -4, -7 -11 C -5 -14, -2 -13, 0 -9 C 2 -13, 5 -14, 7 -11 C 11 -4, 9 6, 0 12Z"/><path transform="translate(300 400) rotate(-30) scale(1.6)" d="M0 12 C -9 6, -11 -4, -7 -11 C -5 -14, -2 -13, 0 -9 C 2 -13, 5 -14, 7 -11 C 11 -4, 9 6, 0 12Z"/><path transform="translate(1180 120) rotate(40) scale(1.4)" d="M0 12 C -9 6, -11 -4, -7 -11 C -5 -14, -2 -13, 0 -9 C 2 -13, 5 -14, 7 -11 C 11 -4, 9 6, 0 12Z"/></g>
+    <g fill="#c8456a" opacity=".85"><g transform="translate(1300 380) scale(2.2)"><circle cx="0" cy="-7" r="5.6"/><circle cx="6.66" cy="-2.16" r="5.6"/><circle cx="4.11" cy="5.66" r="5.6"/><circle cx="-4.11" cy="5.66" r="5.6"/><circle cx="-6.66" cy="-2.16" r="5.6"/><circle r="3.4" fill="#f5d6a0"/></g><g transform="translate(220 250) scale(1.3)"><circle cx="0" cy="-7" r="5.6"/><circle cx="6.66" cy="-2.16" r="5.6"/><circle cx="4.11" cy="5.66" r="5.6"/><circle cx="-4.11" cy="5.66" r="5.6"/><circle cx="-6.66" cy="-2.16" r="5.6"/><circle r="3.4" fill="#f5d6a0"/></g></g>
+  </svg>
+  <div class="inner" style="position:relative">
+    <p class="sec-label" style="justify-content:center">Join us</p>
+    <h2>おたがいさまで、<br>日台の旅をもっと近く。</h2>
+    <p class="sub ja">まずはLINEで友だち追加から。登録・交流は無料です。</p>
+    <p class="sub zh" lang="zh-Hant">先從加LINE好友開始吧。登記與交流都免費。</p>
+    <div class="cta"><a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja">LINEで登録する<small lang="zh-Hant">用LINE登記</small></a></div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="inner">
+    <p>おたがいさま ― となり旅の相互おもてなしプログラム<br>運営：有限会社シン・ワールド（Corporation NW）</p>
+    <p><a href="https://cnw2026.com/tonaritabi/">となり旅 by NW</a>　<a href="https://cnw2026.com/privacy/">プライバシーポリシー</a><br>※交流は無料です。旅行の予約・手配は受け付けていません。</p>
+  </div>
+</footer>
+
+<script>
+{
+  const LINKS={ja:"https://line.cnw2026.com/auth/line?ref=otg_lp_ja",zh:"https://line.cnw2026.com/auth/line?ref=otg_lp_zh"};
+  const root=document.documentElement;
+  function setLang(l){
+    root.dataset.l=l; root.lang=l==="zh"?"zh-Hant":"ja";
+    document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===l)));
+    document.querySelectorAll(".js-line").forEach(a=>a.href=LINKS[l]);
+  }
+  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.set); if(history.replaceState) history.replaceState(null,"",b.dataset.set==="zh"?"#zh":"#ja");}));
+  setLang(location.hash==="#zh"?"zh":"ja");
+}
+</script>
+</body>
+</html>
