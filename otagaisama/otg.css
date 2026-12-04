@@ -197,3 +197,11 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .ring .spin{animation:none} .bg{display:none} .hero{background:url(media/hero-bg2-poster.jpg) center/cover} }
 .find-link{margin-top:26px}
 .find-link .more{display:inline-block;color:var(--rose-deep);border:1px solid #e6c3cf;border-radius:999px;text-decoration:none;font-size:15px;padding:11px 22px;background:var(--paper)}
+.md .tiles{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.md .tiles div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
+.md .tiles b{display:block;font-family:var(--latin);font-size:26px;line-height:1.1;color:var(--rose-deep)}
+.md .tiles small{display:block;margin-top:4px;font-size:12px;color:var(--ink-3)}
+.md .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.md .tags span{font-size:13px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.md .tags.go span{color:var(--rose-deep);background:var(--sakura-tint);border-color:transparent}
+.md .facts{margin-top:18px;font-size:13px;color:var(--ink-3)}

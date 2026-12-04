@@ -6,6 +6,26 @@ window.OTG=(()=>{
   const ageLabel=(a,zh)=>a>=60?(zh?"60歲以上":"60代以上"):(zh?a+"多歲":a+"代");
   const ageJa=m=>AGES.includes(m.age)?"・"+ageLabel(m.age,false):"";
   const ageZh=m=>AGES.includes(m.age)?"・"+ageLabel(m.age,true):"";
+  // 星座（members.json の zodiac は日本語名）
+  const ZJ=["おひつじ座","おうし座","ふたご座","かに座","しし座","おとめ座","てんびん座","さそり座","いて座","やぎ座","みずがめ座","うお座"];
+  const ZZ=["牡羊座","金牛座","雙子座","巨蟹座","獅子座","處女座","天秤座","天蠍座","射手座","摩羯座","水瓶座","雙魚座"];
+  const ZS="♈♉♊♋♌♍♎♏♐♑♒♓";
+  // くわしいプロフィール（2つ目のフォーム「プロフィールをくわしく」の内容。無い項目は出さない）
+  const extra=m=>{
+    const tags=l=>(l||[]).map(x=>`<span>${esc(x)}</span>`).join("");
+    const zi=ZJ.indexOf(m.zodiac);
+    const tiles=[m.mbti?`<div><b>${esc(m.mbti)}</b><small>MBTI</small></div>`:"",
+      zi>=0?`<div><b>${ZS[zi]}\uFE0E</b><small><span class="ja">${ZJ[zi]}</span><span class="zh" lang="zh-Hant">${ZZ[zi]}</span></small></div>`:"",
+      m.blood?`<div><b>${esc(m.blood)}</b><small><span class="ja">血液型</span><span class="zh" lang="zh-Hant">血型</span></small></div>`:""].join("");
+    const tw=m.country==="tw";
+    let h="";
+    if(tiles) h+=`<div class="tiles">${tiles}</div>`;
+    if((m.hobby_ja||[]).length) h+=`<h4 class="ja">趣味・好きなもの</h4><h4 class="zh" lang="zh-Hant">興趣・喜歡的東西</h4><div class="tags ja">${tags(m.hobby_ja)}</div><div class="tags zh" lang="zh-Hant">${tags(m.hobby_zh)}</div>`;
+    if((m.go_ja||[]).length) h+=`<h4 class="ja">${tw?"日本":"台湾"}で行ってみたい場所</h4><h4 class="zh" lang="zh-Hant">在${tw?"日本":"台灣"}想去的地方</h4><div class="tags go ja">${tags(m.go_ja)}</div><div class="tags go zh" lang="zh-Hant">${tags(m.go_zh)}</div>`;
+    const facts=(z)=>[m["home_"+z]?(z==="ja"?"地元：":"家鄉：")+esc(m["home_"+z]):"", m["job_"+z]?(z==="ja"?"仕事：":"職業：")+esc(m["job_"+z]):""].filter(Boolean).join("　");
+    if(facts("ja")) h+=`<p class="facts ja">${facts("ja")}</p><p class="facts zh" lang="zh-Hant">${facts("zh")}</p>`;
+    return h;
+  };
   const ask=t=>"https://line.me/R/oaMessage/%40689irgyd/?"+encodeURIComponent(t);
   const askBtns=m=>`<a class="ask ja" href="${ask("【おたがいさま 申請】"+m.name+"さんに会ってみたいです。")}" target="_blank" rel="noopener">この人に会いたい</a><a class="ask zh" lang="zh-Hant" href="${ask("【おたがいさま 申請】我想認識 "+m.name+"。")}" target="_blank" rel="noopener">想認識這位朋友</a>`;
   // 性格（登録フォームの5つの質問。1〜5）
@@ -29,6 +49,7 @@ window.OTG=(()=>{
       ${ax.length?`<h4 class="ja">性格・旅のスタイル</h4><h4 class="zh" lang="zh-Hant">個性與旅行風格</h4>
       <div class="chips ja">${chips(0)}</div><div class="chips zh" lang="zh-Hant">${chips(1)}</div>${rows}
       <p class="pnote ja">※ 登録フォームで本人が答えた内容です。</p><p class="pnote zh" lang="zh-Hant">※ 以上為本人在登記表單中的回答。</p>`:""}
+      ${extra(m)}
       <div class="acts" style="margin-top:22px">${askBtns(m)}</div></div></div>`;
   };
   const card=(m,i,extra="")=>{
@@ -39,7 +60,7 @@ window.OTG=(()=>{
         <div class="t"><div class="who">${mark}<span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}${ageJa(m)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}${ageZh(m)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
         <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
         <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q>
-        <div class="acts">${askBtns(m)}${m.p?'<button type="button" class="more ja">性格を見る</button><button type="button" class="more zh" lang="zh-Hant">看個性</button>':""}</div></div></article>`;
+        <div class="acts">${askBtns(m)}${(m.p||m.hobby_ja||m.mbti)?'<button type="button" class="more ja">プロフィールを見る</button><button type="button" class="more zh" lang="zh-Hant">看個人資料</button>':""}</div></div></article>`;
   };
   const load=()=>fetch("members.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(l=>(Array.isArray(l)?l:[]).filter(m=>m&&m.name&&m.photo)).catch(()=>[]);
   // グリッドのカードを押すと詳細画面を開く。getList() は今グリッドに出ている順の配列

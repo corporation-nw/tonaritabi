@@ -90,7 +90,7 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
       <div class="fld"><p class="ja">年代（いくつでも）</p><p class="zh" lang="zh-Hant">年齡層（可複選）</p><div class="pills" id="ages"></div></div>
       <div class="fld"><p class="ja">好きなこと（いくつでも）</p><p class="zh" lang="zh-Hant">喜歡的事（可複選）</p><div class="pills" id="ints"></div></div>
       <div class="fld"><p class="ja">地域・キーワード</p><p class="zh" lang="zh-Hant">地區・關鍵字</p>
-        <input class="kw" id="kw" type="search" autocomplete="off" placeholder="例：関東、鎌倉、台北、温泉"></div>
+        <input class="kw" id="kw" type="search" autocomplete="off" placeholder="例：関東、温泉、米津玄師、ENTJ"></div>
     </section>
 
     <section class="panel" aria-labelledby="h-match">
@@ -131,7 +131,7 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
     root.dataset.l=l; root.lang=l==="zh"?"zh-Hant":"ja";
     document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===l)));
     document.querySelectorAll(".js-line").forEach(a=>a.href=LINKS[l]);
-    kw.placeholder=l==="zh"?"例：關東、台北、溫泉":"例：関東、鎌倉、台北、温泉";
+    kw.placeholder=l==="zh"?"例：關東、溫泉、米津玄師、ENTJ":"例：関東、温泉、米津玄師、ENTJ";
   }
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.set); if(history.replaceState) history.replaceState(null,"",b.dataset.set==="zh"?"#zh":"#ja"); render();}));
   setLang(location.hash==="#zh"?"zh":"ja");
@@ -178,7 +178,7 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
       if(st.dest&&m.country!==st.dest) return false;
       if(st.ages.size&&!st.ages.has(m.age)) return false;
       if(st.ints.size){const mi=intsOf(m); if(![...st.ints].some(i=>mi.has(i))) return false;}
-      if(st.kw){const hay=[m.name,m.area_ja,m.area_zh,m.say_ja,m.say_zh,...(m.likes_ja||[]),...(m.likes_zh||[])].join(" ").toLowerCase(); if(!hay.includes(st.kw)) return false;}
+      if(st.kw){const hay=[m.name,m.area_ja,m.area_zh,m.say_ja,m.say_zh,m.mbti,m.home_ja,m.home_zh,...(m.likes_ja||[]),...(m.likes_zh||[]),...(m.hobby_ja||[]),...(m.hobby_zh||[]),...(m.go_ja||[]),...(m.go_zh||[])].join(" ").toLowerCase(); if(!hay.includes(st.kw)) return false;}
       return true;}).map(m=>({m,s:score(m)}));
     const ranked=list.some(x=>x.s);
     if(ranked) list.sort((a,b)=>(b.s?b.s.pct:-1)-(a.s?a.s.pct:-1));
