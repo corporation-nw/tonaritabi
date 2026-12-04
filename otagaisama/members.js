@@ -1,6 +1,11 @@
 /* おたがいさま：登録者カード・詳細画面の共通部品（index.html と find.html で使う） */
 window.OTG=(()=>{
   const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // 年代（members.json の age：20/30/40/50/60。60は「60代以上」。無ければ出さない）
+  const AGES=[20,30,40,50,60];
+  const ageLabel=(a,zh)=>a>=60?(zh?"60歲以上":"60代以上"):(zh?a+"多歲":a+"代");
+  const ageJa=m=>AGES.includes(m.age)?"・"+ageLabel(m.age,false):"";
+  const ageZh=m=>AGES.includes(m.age)?"・"+ageLabel(m.age,true):"";
   const ask=t=>"https://line.me/R/oaMessage/%40689irgyd/?"+encodeURIComponent(t);
   const askBtns=m=>`<a class="ask ja" href="${ask("【おたがいさま 申請】"+m.name+"さんに会ってみたいです。")}" target="_blank" rel="noopener">この人に会いたい</a><a class="ask zh" lang="zh-Hant" href="${ask("【おたがいさま 申請】我想認識 "+m.name+"。")}" target="_blank" rel="noopener">想認識這位朋友</a>`;
   // 性格（登録フォームの5つの質問。1〜5）
@@ -18,7 +23,7 @@ window.OTG=(()=>{
       <div class="row ja"><span class="${v<3?"on":""}">${a[2]}</span><span class="dots" role="img" aria-label="5段階の${v}">${[1,2,3,4,5].map(n=>`<i class="${n===v?"v":""}"></i>`).join("")}</span><span class="${v>3?"on":""}">${a[3]}</span></div>
       <div class="row zh" lang="zh-Hant"><span class="${v<3?"on":""}">${a[5]}</span><span class="dots" role="img" aria-label="${v}/5">${[1,2,3,4,5].map(n=>`<i class="${n===v?"v":""}"></i>`).join("")}</span><span class="${v>3?"on":""}">${a[6]}</span></div></div>`;}).join("");
     return `<img src="${esc(m.photo)}" alt="${esc(m.name)}"><div class="b mem" style="border:0;cursor:auto;transform:none;box-shadow:none;background:none"><div class="t" style="padding:0">
-      <div class="who"><span class="mark ${tw?"u":"s"}">${tw?"梅":"桜"}</span><span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
+      <div class="who"><span class="mark ${tw?"u":"s"}">${tw?"梅":"桜"}</span><span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}${ageJa(m)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}${ageZh(m)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
       <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
       <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q>
       ${ax.length?`<h4 class="ja">性格・旅のスタイル</h4><h4 class="zh" lang="zh-Hant">個性與旅行風格</h4>
@@ -31,7 +36,7 @@ window.OTG=(()=>{
       const mark=`<span class="mark ${tw?"u":"s"}">${tw?"梅":"桜"}</span>`;
       const likes=(l)=>(l||[]).map(x=>`<span>${esc(x)}</span>`).join("");
       return `<article class="mem" data-i="${i}" tabindex="0">${extra}<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
-        <div class="t"><div class="who">${mark}<span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
+        <div class="t"><div class="who">${mark}<span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}${ageJa(m)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}${ageZh(m)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
         <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
         <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q>
         <div class="acts">${askBtns(m)}${m.p?'<button type="button" class="more ja">性格を見る</button><button type="button" class="more zh" lang="zh-Hant">看個性</button>':""}</div></div></article>`;
@@ -46,5 +51,5 @@ window.OTG=(()=>{
     dlg.querySelector(".x").addEventListener("click",()=>dlg.close());
     dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
   };
-  return {esc,ask,askBtns,AX,detail,card,load,bindGrid};
+  return {AGES,ageLabel,esc,ask,askBtns,AX,detail,card,load,bindGrid};
 })();

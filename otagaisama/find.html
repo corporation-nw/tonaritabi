@@ -76,8 +76,8 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
     <p class="sec-label">Find &amp; Match</p>
     <h2 class="ja">会いたい人を、探す。</h2>
     <h2 class="zh" lang="zh-Hant">找到想認識的朋友。</h2>
-    <p class="sub ja">旅先や好きなことで探せます。下の5つの質問に答えると、性格の相性が近い順に並びます（オススメ）。</p>
-    <p class="sub zh" lang="zh-Hant">可以依旅行目的地和興趣搜尋。回答下方5個問題，就會依個性的契合度排序（推薦）。</p>
+    <p class="sub ja">旅先・年代・好きなことで探せます。下の5つの質問に答えると、性格の相性が近い順に並びます（オススメ）。</p>
+    <p class="sub zh" lang="zh-Hant">可以依旅行目的地、年齡層和興趣搜尋。回答下方5個問題，就會依個性的契合度排序（推薦）。</p>
 
     <section class="panel" aria-labelledby="h-search">
       <h3 id="h-search"><span class="ja">条件で探す</span><span class="zh" lang="zh-Hant">依條件搜尋</span><small>Search</small></h3>
@@ -87,6 +87,7 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
           <button type="button" data-v="jp" aria-pressed="false"><span class="ja">日本（桜の人）</span><span class="zh" lang="zh-Hant">日本（櫻的朋友）</span></button>
           <button type="button" data-v="tw" aria-pressed="false"><span class="ja">台湾（梅の人）</span><span class="zh" lang="zh-Hant">台灣（梅的朋友）</span></button>
         </div></div>
+      <div class="fld"><p class="ja">年代（いくつでも）</p><p class="zh" lang="zh-Hant">年齡層（可複選）</p><div class="pills" id="ages"></div></div>
       <div class="fld"><p class="ja">好きなこと（いくつでも）</p><p class="zh" lang="zh-Hant">喜歡的事（可複選）</p><div class="pills" id="ints"></div></div>
       <div class="fld"><p class="ja">地域・キーワード</p><p class="zh" lang="zh-Hant">地區・關鍵字</p>
         <input class="kw" id="kw" type="search" autocomplete="off" placeholder="例：関東、鎌倉、台北、温泉"></div>
@@ -137,20 +138,22 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
 
   // 登録フォームの「好きなこと」と同じ選択肢
   const INT=[["グルメ","美食"],["温泉","溫泉"],["ランニング","跑步"],["写真","攝影"],["歴史・寺社","歷史・寺廟"],["夜の街歩き","夜間散步"],["自然・山","自然・登山"],["お茶・カフェ","茶・咖啡"],["ビジネス視察","商務參訪"],["アニメ・サブカル","動漫・次文化"],["釣り","釣魚"],["ゴルフ","高爾夫"],["買い物","購物"],["お酒・居酒屋","小酌・居酒屋"],["家族連れ・子ども","親子・帶小孩"]];
-  const st={dest:"",ints:new Set(),kw:"",p:{}};
+  const st={dest:"",ints:new Set(),ages:new Set(),kw:"",p:{}};
+  $("ages").innerHTML=OTG.AGES.map(a=>`<button type="button" data-a="${a}" aria-pressed="false"><span class="ja">${OTG.ageLabel(a,false)}</span><span class="zh" lang="zh-Hant">${OTG.ageLabel(a,true)}</span></button>`).join("");
   $("ints").innerHTML=INT.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="ja">${x[0]}</span><span class="zh" lang="zh-Hant">${x[1]}</span></button>`).join("");
   $("qs").innerHTML=OTG.AX.map(a=>`<div class="qa" data-k="${a[0]}"><p class="q ja">${a[1]}</p><p class="q zh" lang="zh-Hant">${a[4]}</p>
     <div class="row"><span><span class="ja">${a[2]}</span><span class="zh" lang="zh-Hant">${a[5]}</span></span><span class="pick">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="false" aria-label="${n}"></button>`).join("")}</span><span><span class="ja">${a[3]}</span><span class="zh" lang="zh-Hant">${a[6]}</span></span></div></div>`).join("");
 
   $("dest").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; st.dest=b.dataset.v; $("dest").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); render();});
   $("ints").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const i=+b.dataset.i; st.ints.has(i)?st.ints.delete(i):st.ints.add(i); b.setAttribute("aria-pressed",String(st.ints.has(i))); render();});
+  $("ages").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const a=+b.dataset.a; st.ages.has(a)?st.ages.delete(a):st.ages.add(a); b.setAttribute("aria-pressed",String(st.ages.has(a))); render();});
   kw.addEventListener("input",()=>{st.kw=kw.value.trim().toLowerCase(); render();});
   $("qs").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; const k=b.closest(".qa").dataset.k, v=+b.dataset.v;
     if(st.p[k]===v) delete st.p[k]; else st.p[k]=v;
     b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.v===st.p[k]))); render();});
-  $("reset").addEventListener("click",()=>{st.dest="";st.ints.clear();st.kw="";st.p={};kw.value="";
+  $("reset").addEventListener("click",()=>{st.dest="";st.ints.clear();st.ages.clear();st.kw="";st.p={};kw.value="";
     document.querySelectorAll("#dest button").forEach((x,i)=>x.setAttribute("aria-pressed",String(i===0)));
-    document.querySelectorAll("#ints button,#qs button").forEach(x=>x.setAttribute("aria-pressed","false")); render();});
+    document.querySelectorAll("#ints button,#ages button,#qs button").forEach(x=>x.setAttribute("aria-pressed","false")); render();});
 
   // その人の「好きなこと」（members.json の int。無ければ likes_ja から推測）
   const intsOf=m=>{const out=new Set(); INT.forEach((x,i)=>{ if((m.int||[]).includes(x[0])) out.add(i); });
@@ -173,6 +176,7 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
     const zh=root.dataset.l==="zh";
     let list=all.filter(m=>{
       if(st.dest&&m.country!==st.dest) return false;
+      if(st.ages.size&&!st.ages.has(m.age)) return false;
       if(st.ints.size){const mi=intsOf(m); if(![...st.ints].some(i=>mi.has(i))) return false;}
       if(st.kw){const hay=[m.name,m.area_ja,m.area_zh,m.say_ja,m.say_zh,...(m.likes_ja||[]),...(m.likes_zh||[])].join(" ").toLowerCase(); if(!hay.includes(st.kw)) return false;}
       return true;}).map(m=>({m,s:score(m)}));
