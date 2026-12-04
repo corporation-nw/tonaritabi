@@ -143,6 +143,30 @@ html[data-l="zh"] .card h4{font-family:var(--mincho-tc)}
 .mem q{display:block;margin-top:12px;font-size:14px;line-height:1.85;color:var(--ink-2);quotes:none}
 .mem .ask{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#fff;background:#06c755;border-radius:999px;padding:9px 18px;text-decoration:none}
 .mem .ask:hover{filter:brightness(.95)}
+.mem{cursor:pointer;transition:box-shadow .2s,transform .2s}
+.mem:hover{box-shadow:0 10px 30px rgba(142,59,91,.12);transform:translateY(-2px)}
+.mem .acts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mem .acts .ask{margin-top:0}
+.mem .more{font:inherit;font-size:14px;color:var(--rose-deep);background:none;border:1px solid #e6c3cf;border-radius:999px;padding:8px 16px;cursor:pointer}
+dialog.md{border:0;padding:0;border-radius:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog.md::backdrop{background:rgba(46,35,40,.45)}
+.md img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.md .b{padding:22px 26px 28px}
+.md .x{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:20px;line-height:36px;cursor:pointer;color:var(--ink-2);z-index:2}
+.md h4{margin-top:24px;font-family:var(--mincho);font-size:17px;letter-spacing:.06em}
+html[data-l="zh"] .md h4{font-family:var(--mincho-tc)}
+.md .chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.md .chips span{font-size:13px;font-weight:500;color:#fff;background:var(--rose);border-radius:999px;padding:4px 12px}
+.ax{margin-top:16px}
+.ax .q{font-size:12.5px;color:var(--ink-3)}
+.ax .row{margin-top:6px;display:grid;grid-template-columns:104px 1fr 104px;align-items:center;gap:10px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.ax .row span:last-child{text-align:right}
+.ax .row .on{color:var(--rose-deep);font-weight:700}
+.ax .dots{position:relative;display:flex;justify-content:space-between;align-items:center;height:22px}
+.ax .dots::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;background:#f0dde3}
+.ax .dots i{position:relative;width:12px;height:12px;border-radius:50%;background:#f0dde3}
+.ax .dots i.v{width:22px;height:22px;background:var(--rose);box-shadow:0 0 0 4px rgba(225,138,160,.25)}
+.md .pnote{margin-top:14px;font-size:11.5px;color:var(--ink-3)}
 .mem-note{margin-top:22px;font-size:12px;color:var(--ink-3);line-height:1.8}
 /* steps */
 .steps{margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
@@ -194,7 +218,7 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
   .safe-grid{grid-template-columns:minmax(0,1fr)}
   .plain{border-right:0;border-bottom:1px solid var(--line);padding:0 0 32px}
 }
-@media (max-width:520px){ .steps{grid-template-columns:minmax(0,1fr)} .lang button{padding:6px 10px;font-size:11.5px} }
+@media (max-width:520px){ .ax .row{grid-template-columns:78px 1fr 78px;gap:6px;font-size:11.5px} .md .b{padding:20px 18px 24px} .steps{grid-template-columns:minmax(0,1fr)} .lang button{padding:6px 10px;font-size:11.5px} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .ring .spin{animation:none} .bg{display:none} .hero{background:url(media/hero-bg2-poster.jpg) center/cover} }
 </style>
 </head>
@@ -329,6 +353,7 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
     <p class="sub ja">運営との面談・本人確認が済み、掲載に同意した方をご紹介しています。</p>
     <p class="sub zh" lang="zh-Hant">以下是已完成面談與身分確認，並同意刊登的朋友。</p>
     <div class="mem-grid" id="memGrid"></div>
+    <dialog class="md" id="memDlg" aria-label="プロフィール"><button class="x" type="button" aria-label="閉じる">×</button><div id="memBody"></div></dialog>
     <p class="mem-note ja">※ 「この人に会いたい」を押すと、となり旅の公式LINEに申請のメッセージが入ります。申請は、登録と運営との面談が済んだ方から受け付けます。相手の方が「会いたい」と答えたら、運営を交えた3人のLINEグループをお作りします。連絡先は載せていません。</p>
     <p class="mem-note zh" lang="zh-Hant">※ 按下「想認識這位朋友」，就會在「となり旅」官方LINE輸入申請訊息。申請需先完成登記與營運團隊面談。對方也表示「想見面」後，我們會建立一個有營運團隊在內的三人LINE群組。本頁不刊登聯絡方式。</p>
   </div>
@@ -385,7 +410,7 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
       <details><summary class="ja">旅行の予約や手配もしてもらえますか？</summary><summary class="zh" lang="zh-Hant">可以幫忙預約或安排旅遊嗎？</summary>
         <p class="ja">おたがいさまは人と人をつなぐ交流のプログラムで、宿や交通の予約・手配は行っていません。旅行の手配は、ご自身でお願いします。</p><p class="zh" lang="zh-Hant">「おたがいさま」是串連人與人的交流計畫，不提供住宿或交通的預約與安排。旅遊安排請自行處理。</p></details>
       <details><summary class="ja">登録した内容は、誰が見られますか？</summary><summary class="zh" lang="zh-Hant">登記的資料誰看得到？</summary>
-        <p class="ja">回答の全体は、運営チームだけが見られます。ご紹介のときに相手へお伝えするのは、ニックネーム・地域・好きなことなど、交流に必要なことだけです。このページの「こんな人が、待っています。」には、面談で同意いただいた方のニックネーム・地域・好きなこと・ひとこと・写真だけを載せています。連絡先は載せません。</p><p class="zh" lang="zh-Hant">完整的登記內容只有營運團隊看得到。介紹時只會告訴對方暱稱、地區、興趣等交流所需的資訊。本頁「等你來認識的朋友」只刊登在面談時同意的朋友的暱稱、地區、興趣、一句話和照片，不刊登聯絡方式。</p></details>
+        <p class="ja">回答の全体は、運営チームだけが見られます。ご紹介のときに相手へお伝えするのは、ニックネーム・地域・好きなことなど、交流に必要なことだけです。このページの「こんな人が、待っています。」には、面談で同意いただいた方のニックネーム・地域・好きなこと・ひとこと・写真と、登録フォームの性格の質問（5つ）への答えだけを載せています。連絡先は載せません。</p><p class="zh" lang="zh-Hant">完整的登記內容只有營運團隊看得到。介紹時只會告訴對方暱稱、地區、興趣等交流所需的資訊。本頁「等你來認識的朋友」只刊登在面談時同意的朋友的暱稱、地區、興趣、一句話、照片，以及登記表單中5題個性問題的回答，不刊登聯絡方式。</p></details>
       <details><summary class="ja">案内する側だけ、される側だけでも参加できますか？</summary><summary class="zh" lang="zh-Hant">可以只當主人，或只當客人嗎？</summary>
         <p class="ja">はい。まずはどちらか一方からでも大丈夫です。「次は自分の番」と思えたときに、反対の立場も楽しんでみてください。</p><p class="zh" lang="zh-Hant">可以。先從其中一方開始也沒問題。等您覺得「下次換我了」，再體驗另一種角色吧。</p></details>
     </div>
@@ -427,20 +452,50 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
   // 登録者の紹介（members.json に書いた人だけ表示。0人なら欄ごと隠す）
   const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ask=t=>"https://line.me/R/oaMessage/%40689irgyd/?"+encodeURIComponent(t);
+  const askBtns=m=>`<a class="ask ja" href="${ask("【おたがいさま 申請】"+m.name+"さんに会ってみたいです。")}" target="_blank" rel="noopener">この人に会いたい</a><a class="ask zh" lang="zh-Hant" href="${ask("【おたがいさま 申請】我想認識 "+m.name+"。")}" target="_blank" rel="noopener">想認識這位朋友</a>`;
+  // 性格（登録フォームの5つの質問。1〜5）
+  const AX=[["talk","初対面の人と話すのは？","聞き上手","話し好き","和初次見面的人相處時？","善於傾聽","喜歡聊天"],
+            ["plan","旅の予定の立て方は？","きっちり計画","気の向くまま","旅行時怎麼安排行程？","仔細規劃","隨興而行"],
+            ["time","活動しやすい時間帯は？","朝型","夜型","比較喜歡在什麼時段活動？","早起型","夜貓型"],
+            ["curious","行きたい場所は？","定番を楽しむ","ディープに攻める","想去什麼樣的地方？","經典景點","深度探索"],
+            ["pace","旅のペースは？","のんびり","アクティブ","旅行的步調是？","悠閒","活力充沛"]];
+  const detail=m=>{
+    const tw=m.country==="tw", p=m.p||{};
+    const likes=(l)=>(l||[]).map(x=>`<span>${esc(x)}</span>`).join("");
+    const ax=AX.filter(a=>p[a[0]]>=1&&p[a[0]]<=5);
+    const chips=(z)=>ax.filter(a=>p[a[0]]!==3).map(a=>`<span>${esc(p[a[0]]<3?a[z?5:2]:a[z?6:3])}</span>`).join("");
+    const rows=ax.map(a=>{const v=p[a[0]]; return `<div class="ax"><p class="q ja">${a[1]}</p><p class="q zh" lang="zh-Hant">${a[4]}</p>
+      <div class="row ja"><span class="${v<3?"on":""}">${a[2]}</span><span class="dots" role="img" aria-label="5段階の${v}">${[1,2,3,4,5].map(n=>`<i class="${n===v?"v":""}"></i>`).join("")}</span><span class="${v>3?"on":""}">${a[3]}</span></div>
+      <div class="row zh" lang="zh-Hant"><span class="${v<3?"on":""}">${a[5]}</span><span class="dots" role="img" aria-label="${v}/5">${[1,2,3,4,5].map(n=>`<i class="${n===v?"v":""}"></i>`).join("")}</span><span class="${v>3?"on":""}">${a[6]}</span></div></div>`;}).join("");
+    return `<img src="${esc(m.photo)}" alt="${esc(m.name)}"><div class="b mem" style="border:0;cursor:auto;transform:none;box-shadow:none;background:none"><div class="t" style="padding:0">
+      <div class="who"><span class="mark ${tw?"u":"s"}">${tw?"梅":"桜"}</span><span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
+      <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
+      <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q>
+      ${ax.length?`<h4 class="ja">性格・旅のスタイル</h4><h4 class="zh" lang="zh-Hant">個性與旅行風格</h4>
+      <div class="chips ja">${chips(0)}</div><div class="chips zh" lang="zh-Hant">${chips(1)}</div>${rows}
+      <p class="pnote ja">※ 登録フォームで本人が答えた内容です。</p><p class="pnote zh" lang="zh-Hant">※ 以上為本人在登記表單中的回答。</p>`:""}
+      <div class="acts" style="margin-top:22px">${askBtns(m)}</div></div></div>`;
+  };
   fetch("members.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(list=>{
     list=(Array.isArray(list)?list:[]).filter(m=>m&&m.name&&m.photo);
     if(!list.length) return;
-    document.getElementById("memGrid").innerHTML=list.map(m=>{
+    document.getElementById("memGrid").innerHTML=list.map((m,i)=>{
       const tw=m.country==="tw";
       const mark=`<span class="mark ${tw?"u":"s"}">${tw?"梅":"桜"}</span>`;
       const likes=(l)=>(l||[]).map(x=>`<span>${esc(x)}</span>`).join("");
-      return `<article class="mem"><img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
+      return `<article class="mem" data-i="${i}" tabindex="0"><img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">
         <div class="t"><div class="who">${mark}<span class="nm">${esc(m.name)}</span><span class="area ja">${esc(m.area_ja)}</span><span class="area zh" lang="zh-Hant">${esc(m.area_zh)}</span>${m.staff?'<span class="staff ja">運営スタッフ</span><span class="staff zh" lang="zh-Hant">營運團隊</span>':""}</div>
         <div class="likes ja">${likes(m.likes_ja)}</div><div class="likes zh" lang="zh-Hant">${likes(m.likes_zh)}</div>
         <q class="ja">${esc(m.say_ja)}</q><q class="zh" lang="zh-Hant">${esc(m.say_zh)}</q>
-        <a class="ask ja" href="${ask("【おたがいさま 申請】"+m.name+"さんに会ってみたいです。")}" target="_blank" rel="noopener">この人に会いたい</a><a class="ask zh" lang="zh-Hant" href="${ask("【おたがいさま 申請】我想認識 "+m.name+"。")}" target="_blank" rel="noopener">想認識這位朋友</a></div></article>`;
+        <div class="acts">${askBtns(m)}${m.p?'<button type="button" class="more ja">性格を見る</button><button type="button" class="more zh" lang="zh-Hant">看個性</button>':""}</div></div></article>`;
     }).join("");
     document.getElementById("members").hidden=false;
+    const dlg=document.getElementById("memDlg"), body=document.getElementById("memBody");
+    const open=i=>{const m=list[i]; if(!m) return; body.innerHTML=detail(m); dlg.showModal(); dlg.scrollTop=0;};
+    document.getElementById("memGrid").addEventListener("click",e=>{ if(e.target.closest("a")) return; const c=e.target.closest(".mem"); if(c) open(+c.dataset.i); });
+    document.getElementById("memGrid").addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("mem")){e.preventDefault(); open(+e.target.dataset.i);} });
+    dlg.querySelector(".x").addEventListener("click",()=>dlg.close());
+    dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
   }).catch(()=>{});
 }
 </script>
