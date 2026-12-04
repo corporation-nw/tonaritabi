@@ -140,6 +140,9 @@ svg { flex-shrink: 0; }
 .nwm__head { display: flex; align-items: center; gap: 12px; }
 .nwm__head p { font-size: 15px; font-weight: 700; }
 .nwm__body { font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.nwm--otg { border-color: #efc9d2; background: #fdf6f7; }
+.nwm--otg .nwm__link { color: #8e3b5b; }
+.nwm + .nwm { margin-top: 16px; }
 .nwm__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 700; }
 
 /* Entry */
