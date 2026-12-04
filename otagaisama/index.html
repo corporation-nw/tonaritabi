@@ -63,7 +63,7 @@ html[data-l="zh"] .ja{display:none!important} html[data-l="ja"] .zh{display:none
 .eyebrow{font-family:var(--latin);font-style:italic;font-size:18px;color:var(--rose);letter-spacing:.04em;display:flex;align-items:center;gap:14px}
 .eyebrow::before{content:"";width:40px;height:1px;background:var(--rose)}
 h1{margin-top:26px;font-family:var(--mincho);font-weight:700;font-size:50px;line-height:1.5;letter-spacing:.05em;white-space:nowrap}
-h1 .zh2{display:block;margin-top:14px;font-family:var(--mincho-tc);font-size:31px;font-weight:500;color:var(--rose-deep);letter-spacing:.06em}
+h1 .zh2{display:block;margin-top:14px;font-family:var(--sans-tc);font-size:31px;font-weight:500;color:var(--rose-deep);letter-spacing:.06em}
 .lead{margin-top:30px;font-size:15.5px;line-height:2.1;color:var(--ink-2);letter-spacing:.04em}
 .lead .tc{display:block;font-family:var(--sans-tc);font-size:14.5px;color:var(--ink-3)}
 .cta{margin-top:38px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -91,7 +91,9 @@ html[data-l="zh"] h2{font-family:var(--mincho-tc)}
 .plain .en{font-family:var(--latin);font-style:italic;font-size:15px}
 .plain h3{margin-top:6px;font-family:var(--mincho);font-size:20px;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
 html[data-l="zh"] .plain h3{font-family:var(--mincho-tc)}
-.plain svg{display:block;width:100%;max-width:260px;height:auto;margin:22px 0 16px}
+.plain svg{display:block;width:100%;max-width:340px;height:auto;margin:18px 0 14px}
+.plain .x{stroke:#c8456a;stroke-width:8;stroke-linecap:round}
+.plain .xbg{stroke:#fdfbfb;stroke-width:17;stroke-linecap:round}
 .plain p{font-size:14px;line-height:1.9}
 .ring{text-align:center}
 .ring svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
@@ -228,17 +230,29 @@ details p{padding:0 0 24px;font-size:14.5px;line-height:1.95;color:var(--ink-2)}
     <p class="sub zh" lang="zh-Hant">專業導遊的帶路是「工作」，「おたがいさま」則是「交流」。這次由日本朋友接待台灣朋友，下次換台灣朋友接待日本朋友。本計畫以興趣與在地交流為目的，並非交友聯誼。從事導遊工作的朋友，也非常歡迎以一位主人的身分加入。</p>
     <div class="compare">
       <div class="plain">
-        <p class="en">Guided tour</p>
-        <h3 class="ja">ガイドツアーは、プロの仕事。</h3><h3 class="zh" lang="zh-Hant">導覽行程，是專業的工作。</h3>
-        <svg viewBox="0 0 260 70" aria-hidden="true"><circle cx="24" cy="30" r="18" fill="#e3d8dc"/><circle cx="236" cy="30" r="18" fill="#e3d8dc"/><path d="M50 30H206" stroke="#cbbdc2" stroke-width="1.4"/><path d="M199 24l8 6-8 6" fill="none" stroke="#cbbdc2" stroke-width="1.4"/>
-          <text class="ja" x="24" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">旅行者</text><text class="ja" x="236" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">ガイド</text><text class="ja" x="128" y="22" text-anchor="middle" font-size="11" fill="#a99aa0">料金</text>
-          <text class="zh" x="24" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">旅客</text><text class="zh" x="236" y="66" text-anchor="middle" font-size="12" fill="#8c7b82">導遊</text><text class="zh" x="128" y="22" text-anchor="middle" font-size="11" fill="#a99aa0">費用</text></svg>
+        <p class="en">Not a guided tour</p>
+        <h3 class="ja">おたがいさまは、<br>ガイドツアーではありません。</h3><h3 class="zh" lang="zh-Hant">「おたがいさま」不是導覽行程。</h3>
+        <svg viewBox="0 0 340 190" role="img" aria-label="お金を払って案内してもらう形ではない / 不是付費請人帶路">
+          <g opacity=".75">
+            <circle cx="52" cy="58" r="16" fill="#cdbcc3"/><path d="M24 118c0-22 12-36 28-36s28 14 28 36z" fill="#cdbcc3"/>
+            <rect x="74" y="96" width="20" height="24" rx="4" fill="#ddd0d5"/><path d="M79 96v-5h10v5" fill="none" stroke="#cdbcc3" stroke-width="2.4"/>
+            <circle cx="288" cy="58" r="16" fill="#cdbcc3"/><path d="M260 118c0-22 12-36 28-36s28 14 28 36z" fill="#cdbcc3"/>
+            <path d="M318 112V34" stroke="#b9a7ae" stroke-width="2.4"/><path d="M318 34l-22 8 22 8z" fill="#d9a3b2"/>
+            <path d="M104 86H232" stroke="#b9a7ae" stroke-width="2.4" stroke-dasharray="5 6"/><path d="M226 78l10 8-10 8" fill="none" stroke="#b9a7ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="128" cy="86" r="18" fill="#ead39a" stroke="#d4b468" stroke-width="2"/>
+            <text class="ja" x="128" y="93" text-anchor="middle" font-size="19" font-weight="700" fill="#9c7a2c">¥</text><text class="zh" x="128" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#9c7a2c">$</text>
+          </g>
+          <path class="xbg" d="M88 30l172 116M260 30L88 146"/><path class="x" d="M88 30l172 116M260 30L88 146"/>
+          <text class="ja" x="52" y="146" text-anchor="middle" font-size="14" fill="#8c7b82">旅行者</text><text class="ja" x="288" y="146" text-anchor="middle" font-size="14" fill="#8c7b82">ガイド</text><text class="ja" x="168" y="178" text-anchor="middle" font-size="14" fill="#c8456a">お金を払って案内してもらう</text>
+          <text class="zh" x="52" y="146" text-anchor="middle" font-size="14" fill="#8c7b82">旅客</text><text class="zh" x="288" y="146" text-anchor="middle" font-size="14" fill="#8c7b82">導遊</text><text class="zh" x="168" y="178" text-anchor="middle" font-size="14" fill="#c8456a">付費請人帶路</text>
+        </svg>
         <p class="ja">旅行者が料金を払い、プロのガイドが責任を持って案内します。おたがいさまは、それとは別の、友人どうしの交流です。</p>
         <p class="zh" lang="zh-Hant">旅客付費，由專業導遊負責帶路。「おたがいさま」則是另一種，朋友之間的交流。</p>
       </div>
       <div class="ring">
         <svg viewBox="0 0 520 460" role="img" aria-labelledby="ringT"><title id="ringT">日本の人と台湾の人が、迎える側と迎えられる側を交代しながらめぐる輪</title>
           <circle cx="260" cy="230" r="150" fill="none" stroke="#f8e1e5" stroke-width="22"/>
+          <g><circle cx="46" cy="58" r="26" fill="none" stroke="#c8456a" stroke-width="7"/><text class="ja" x="46" y="108" text-anchor="middle" font-size="13" fill="#c8456a">こちらです</text><text class="zh" x="46" y="108" text-anchor="middle" font-size="13" fill="#c8456a">是這個</text></g>
           <g class="spin"><circle cx="260" cy="230" r="150" fill="none" stroke="#efc9d2" stroke-width="1" stroke-dasharray="1 9"/></g>
           <path d="M132 152 A150 150 0 0 1 388 152" fill="none" stroke="#e18aa0" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>
           <path d="M378 138 l12 14 -18 3" fill="none" stroke="#e18aa0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
