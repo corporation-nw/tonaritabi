@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おたがいさまの要件定義書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcf6f5;--paper:#fffcfb;--ink:#2e2328;--sub:#6f5f66;--line:#efdfe0;--rose:#c0607a;--deep:#8e3b5b;--tint:#f8e1e5;--ok:#2f7d55;--okb:#e3f3ea;--mid:#9a6a12;--midb:#fbf0d9;--ng:#a83a3a;--ngb:#f9e1e1;
+--mincho:'Shippori Mincho B1','Hiragino Mincho ProN',serif;--sans:'Zen Kaku Gothic New','Hiragino Sans',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--rose);font-weight:700}
+h1{font-family:var(--mincho);font-size:clamp(28px,5vw,40px);line-height:1.35;margin:6px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--tint) 62%)}
+.lead{color:var(--sub);margin:0 0 28px}
+h2{font-family:var(--mincho);font-size:22px;margin:52px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h2 small{font-family:var(--sans);font-size:13px;color:var(--rose);font-weight:700;letter-spacing:.08em;margin-right:10px}
+p{margin:0 0 10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.hero{display:grid;gap:16px}
+.def{font-family:var(--mincho);font-size:20px;text-align:center}
+.def b{color:var(--deep)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trio div{background:var(--tint);border-radius:10px;padding:12px;text-align:center}
+.trio span{display:block;font-size:12px;color:var(--rose);font-weight:700;letter-spacing:.1em}
+.trio b{font-size:15px}
+.take{border-left:4px solid var(--rose);padding:10px 16px;background:var(--paper);border-radius:0 10px 10px 0}
+.take span{font-size:12px;color:var(--sub)}
+.take b{display:block;font-family:var(--mincho);font-size:19px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;text-align:center}
+.flow div b{display:block;font-size:15px}
+.flow i{color:var(--rose);font-style:normal}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box h3{margin:0 0 6px;font-size:16px}
+.box h3 span{font-size:12px;color:var(--rose);margin-right:6px}
+.box ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.legend{font-size:14px;color:var(--sub)}
+.req{display:grid;grid-template-columns:52px 1fr auto;gap:4px 14px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--line)}
+.req .id{font-weight:700;color:var(--rose);font-size:15px;padding-top:2px}
+.req b{font-size:16px}
+.req .n{grid-column:2;font-size:14px;color:var(--sub)}
+.st{grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.ok{background:var(--okb);color:var(--ok)}.mid{background:var(--midb);color:var(--mid)}.ng{background:var(--ngb);color:var(--ng)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:s}
+.steps div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.steps b{display:block;font-size:16px;margin-bottom:2px}
+.steps b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rose);color:#fff;font-size:12px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint);font-size:13px;white-space:nowrap}
+.foot{margin-top:56px;text-align:center}
+.foot b{font-family:var(--mincho);font-size:22px;display:block}
+.foot p{color:var(--sub);font-size:14px}
+.links{font-size:14px;color:var(--sub);margin-top:18px;text-align:center}
+.links a{color:var(--deep)}
+@media (max-width:640px){.trio,.grid2,.grid3,.steps{grid-template-columns:1fr}.req{grid-template-columns:40px 1fr}.st{grid-row:auto;grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">AI部活動 第4回　要件定義書　｜　キムチ（木村）　2026-12-05</div>
+<h1>おたがいさまの<em>要件定義書</em></h1>
+<p class="lead">日本と台湾で「案内した人が、次は案内してもらえる」交流のしくみ。<br>部活動で作る「人材登録と管理」の部分を、いま動いているものから整理しました。</p>
+
+<div class="hero">
+  <div class="card def">おたがいさま ＝ <b>日台の「会いたい人」を、安心してつなぐしくみ</b></div>
+  <div class="trio">
+    <div><span>目的</span><b>安心して会える相手を見つける</b></div>
+    <div><span>方法</span><b>LINEで登録、LPで選んで申請</b></div>
+    <div><span>成果</span><b>運営は面談して、つなぐだけ</b></div>
+  </div>
+  <div class="take"><span>今日持ち帰ってほしい一言</span><b>AIは「つなぐ」まで。おもてなしは、人がする。</b></div>
+</div>
+
+<h2><small>Why</small>目的と成功の姿</h2>
+<p>目的は、日本と台湾の人が、お金のやりとりなしに案内し合える相手を、安心して見つけられるようにすることです。</p>
+<p>成功の姿は、<b>登録 → 面談 → 紹介・申請 → 3人のLINEグループ</b>までが、公式LINEとLPだけで回ることです。運営の仕事は「面談して、承認する」に絞ります。</p>
+<p>数値目標はまだ置いていません。2027年春の実証で、日台10〜20組が実際に会うことを目安にしています。</p>
+
+<h2><small>What</small>作る範囲</h2>
+<p>部活動で作るのは、登録から紹介までの「人材登録と管理」です。会話の通訳・文化Tips・ポイントは、部活動のあとに回します。</p>
+<div class="flow">
+  <div><b>登録</b>LINEのフォーム</div><i>→</i>
+  <div><b>面談</b>15分・本人確認</div><i>→</i>
+  <div><b>掲載</b>同意した人だけ</div><i>→</i>
+  <div><b>選ぶ</b>LPで探す・申請</div><i>→</i>
+  <div><b>つなぐ</b>3人グループ</div>
+</div>
+<div class="grid2">
+  <div class="card box"><h3><span>入口A</span>運営から紹介</h3><ul><li>運営が相性の合う2人を選ぶ</li><li>両方OKなら、運営を入れた3人グループを作る</li></ul></div>
+  <div class="card box"><h3><span>入口B</span>本人が選んで申請</h3><ul><li>LPで気になる人を見て「この人に会いたい」</li><li>運営が相手に確認し、OKなら3人グループ</li></ul></div>
+</div>
+
+<h2><small>What</small>満たすべき要件</h2>
+<p class="legend">要件は8つです。状態は、記号と文字で示します（✓ 稼働中　△ 一部　× 未対応）。</p>
+<div>
+  <div class="req"><span class="id">R1</span><b>LINEで、日本語と繁體中文の両方から登録できる</b><span class="st ok">✓ 稼働中</span><span class="n">公式LINEのフォーム2つ。地域・言語・好きなこと・性格5問・年代（幅）など。項目名をそろえ、名簿では1つにまとまる</span></div>
+  <div class="req"><span class="id">R2</span><b>登録したら運営に知らせ、面談を予約してもらう</b><span class="st ok">✓ 稼働中</span><span class="n">登録すると運営にメールが届く。お礼のメッセージに、15分の面談予約ページを入れてある</span></div>
+  <div class="req"><span class="id">R3</span><b>面談・本人確認が済んだ人だけを、紹介・掲載する</b><span class="st ok">✓ 稼働中</span><span class="n">運営が面談後にタグを付ける。LP掲載は、面談で同意した人だけ。いつでも外せる</span></div>
+  <div class="req"><span class="id">R4</span><b>LPで登録者を見て、自分で選んで申請できる</b><span class="st ok">✓ 稼働中</span><span class="n">カードを押すと、性格の5問を点の位置で表示。「この人に会いたい」で申請文入りの公式LINEが開く</span></div>
+  <div class="req"><span class="id">R5</span><b>条件と相性で、会いたい人を探せる</b><span class="st ok">✓ 稼働中</span><span class="n">行き先・年代・好きなこと・キーワードで絞り込み。性格を選ぶと相性％の順に並ぶ（性格6割＋好きなこと4割）。答えは送らない・保存しない</span></div>
+  <div class="req"><span class="id">R6</span><b>運営画面の名簿で、登録者を相性の順に見られる</b><span class="st mid">△ 12/17 中間発表</span><span class="n">今はLINEの管理画面で回答を見ている。登録→名簿→相性順までを、12/17に動かす</span></div>
+  <div class="req"><span class="id">R7</span><b>日本語と繁體中文を、自動で翻訳・要約する</b><span class="st mid">△ 12/24</span><span class="n">LPと文例は二か国語で用意済み。登録内容の訳は、今はClaudeが掲載のたびに付けている</span></div>
+  <div class="req"><span class="id">R8</span><b>運営画面にログインの守りをかける</b><span class="st ng">× 未対応</span><span class="n">名簿ができてから、運営だけが見られるようにする（12/24の予定）</span></div>
+</div>
+
+<h2><small>How</small>安全のしくみ</h2>
+<p>知らない人と会うしくみなので、「会う前」と「会うとき」に歯止めをかけています。</p>
+<div class="steps">
+  <div><b>面談</b>全員とオンライン15分。本人確認が済むまで、紹介も掲載もしない</div>
+  <div><b>見せない</b>LINE ID・メール・電話は載せない。地域は市区町村まで、年代は幅で</div>
+  <div><b>3人で</b>最初は本人2人＋運営のグループ。困ったら運営に声をかけられる</div>
+</div>
+<div class="grid3" style="margin-top:12px">
+  <div class="card box"><h3>お金のやりとりなし</h3><ul><li>交流は無料</li><li>案内料・貸し借りはしない</li><li>ガイドの仕事の依頼は受けない</li></ul></div>
+  <div class="card box"><h3>会うときのお願い</h3><ul><li>昼間の、人の多い場所で</li><li>予定変更は早めにグループで</li><li>言葉は翻訳アプリでよい</li></ul></div>
+  <div class="card box"><h3>出会い目的にしない</h3><ul><li>趣味・地域の交流を前面に</li><li>性別は聞かない</li><li>年代は相性の計算に使わない</li></ul></div>
+</div>
+
+<h2><small>Role</small>役割分担 ── AIと人</h2>
+<p>人は決めて会うことを受け持ち、AIが登録・掲載・案内の作業を進めます。</p>
+<table>
+  <tr><th></th><th>AI（Claude・LINEの自動化）</th><th>人（運営）</th></tr>
+  <tr><th>登録</th><td>フォーム・お礼・再送・メニュー切替を自動で</td><td>面談と本人確認、タグ付け</td></tr>
+  <tr><th>掲載</th><td>写真を整え、繁中に訳してLPに載せる</td><td>掲載の同意を取る、載せる人を決める</td></tr>
+  <tr><th>紹介</th><td>相性の計算、文例（日本語・繁中）の用意</td><td>紹介する2人を決める、3人グループに入る</td></tr>
+  <tr><th>作る</th><td>LP・探すページ・フォームの修正を、日本語の指示で</td><td>方針を決めて、本番への反映を承認する</td></tr>
+</table>
+
+<h2><small>Stack</small>使っているもの</h2>
+<div class="grid2">
+  <div class="card box"><h3>LINE</h3><ul><li>となり旅の公式LINEの中に、おたがいさまを置く</li><li>L Harness（無料のオープンソースLINE CRM、Cloudflare上）でフォーム・タグ・配信</li></ul></div>
+  <div class="card box"><h3>LP・その他</h3><ul><li>LPと探すページ（GitHub Pages、日本語／繁體中文の切替）</li><li>面談予約はGoogleカレンダー、登録通知はApps Script</li></ul></div>
+</div>
+
+<h2><small>Next</small>これから</h2>
+<table>
+  <tr><th>日付</th><th>やること</th></tr>
+  <tr><td>12/10 悩み相談</td><td>登録フォームと名簿のデータベースをつなぐ</td></tr>
+  <tr><td>12/17 中間発表</td><td>登録 → 名簿 → 相性順まで動かす（R6）</td></tr>
+  <tr><td>12/24 最終発表</td><td>翻訳・要約（R7）と、運営画面のログイン（R8）</td></tr>
+  <tr><td>未決定</td><td>3人グループに入る運営を、担当者の個人LINEにするか公式アカウントにするか</td></tr>
+</table>
+
+<div class="foot">
+  <b>AIは「つなぐ」まで。おもてなしは、人がする。</b>
+  <p>まずは、面談を済ませた登録者を数人集めて、紹介を1組まわしてみる。</p>
+</div>
+<p class="links">LP：<a href="https://cnw2026.com/tonaritabi/otagaisama/">cnw2026.com/tonaritabi/otagaisama/</a>　／　会いたい人を探す：<a href="https://cnw2026.com/tonaritabi/otagaisama/find.html">find.html</a></p>
+</main>
+</body>
+</html>
