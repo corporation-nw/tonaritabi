@@ -106,7 +106,7 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
     <div class="empty" id="empty" hidden>
       <p class="ja">条件に合う人が、まだ見つかりませんでした。<br>条件を減らすか、LINEで登録して運営からの紹介をお待ちください。</p>
       <p class="zh" lang="zh-Hant">目前還沒有符合條件的朋友。<br>請減少條件，或用LINE登記，等待營運團隊為您介紹。</p>
-      <a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja&amp;form=3a4e02b7-5c29-4c48-af55-c3487ec04024"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a>
+      <a class="btn js-line" href="rules.html"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a>
     </div>
     <p class="mem-note ja">※ 「この人に会いたい」を押すと、となり旅の公式LINEに申請のメッセージが入ります。申請は、登録と運営との面談が済んだ方から受け付けます。相性は、本人が登録フォームで答えた内容から計算した目安です。</p>
     <p class="mem-note zh" lang="zh-Hant">※ 按下「想認識這位朋友」，就會在「となり旅」官方LINE輸入申請訊息。申請需先完成登記與營運團隊面談。契合度是依本人在登記表單中的回答計算的參考值。</p>
@@ -124,7 +124,8 @@ html[data-l="zh"] .res-head h3{font-family:var(--mincho-tc)}
 <script src="members.js"></script>
 <script>
 {
-  const LINKS={ja:"https://line.cnw2026.com/auth/line?ref=otg_lp_ja&form=3a4e02b7-5c29-4c48-af55-c3487ec04024",zh:"https://line.cnw2026.com/auth/line?ref=otg_lp_zh&form=ec775e3f-b403-465c-8c65-d0c08ca7b19b"};
+  // 登録の前に参加のルールを読んでもらう（2026-12-11 木村さん）。LINE の登録リンクは rules.html の同意のあとに出す
+  const LINKS={ja:"rules.html#ja",zh:"rules.html#zh"};
   const root=document.documentElement, $=id=>document.getElementById(id), esc=OTG.esc;
   const kw=$("kw");
   function setLang(l){

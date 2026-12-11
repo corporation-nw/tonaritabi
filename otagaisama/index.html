@@ -164,7 +164,7 @@
     <h1>案内した人が、<br>次は案内してもらえる。<span class="zh2" lang="zh-Hant">這次你帶我玩，下次換我帶你。</span></h1>
     <p class="lead">日本と台湾の人が、お互いの街のホストになる。<br>観光地のひとつ向こうにある、ふだんの暮らしを案内し合う交流です。<span class="tc" lang="zh-Hant">日本與台灣的朋友，互相當彼此城市的主人。</span></p>
     <div class="cta">
-      <a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja&amp;form=3a4e02b7-5c29-4c48-af55-c3487ec04024">LINEで登録する<small lang="zh-Hant">用LINE登記</small></a>
+      <a class="btn js-line" href="rules.html">LINEで登録する<small lang="zh-Hant">用LINE登記</small></a>
       <p class="note">登録・交流は無料です<br><span lang="zh-Hant">登記與交流免費</span></p>
     </div>
   </div>
@@ -294,7 +294,7 @@
       <div class="step"><h3 class="ja">運営と面談</h3><h3 class="zh" lang="zh-Hant">與營運團隊面談</h3><p class="ja">オンラインで15分ほど。本人確認と、ご希望をうかがいます。</p><p class="zh" lang="zh-Hant">線上約15分鐘，確認身分並了解您的希望。</p></div>
       <div class="step"><h3 class="ja">会いたい人に申請</h3><h3 class="zh" lang="zh-Hant">向想認識的人提出申請</h3><p class="ja">「こんな人が、待っています。」から選んで申請できます。運営から、相性の合う人をご紹介することもあります。</p><p class="zh" lang="zh-Hant">可以從「等你來認識的朋友」中選擇並提出申請。營運團隊也會為您介紹合得來的朋友。</p></div>
     </div>
-    <div class="steps-cta"><a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja&amp;form=3a4e02b7-5c29-4c48-af55-c3487ec04024"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a></div>
+    <div class="steps-cta"><a class="btn js-line" href="rules.html"><span class="ja">LINEで登録する</span><span class="zh" lang="zh-Hant">用LINE登記</span></a></div>
   </div>
 </section>
 
@@ -311,6 +311,7 @@
       <div class="safe"><h3 class="ja">日本と台湾に運営チーム</h3><h3 class="zh" lang="zh-Hant">日本與台灣都有營運團隊</h3><p class="ja">困ったときは、LINEのトークでいつでもご相談ください。日本語でも中国語でも大丈夫です。</p><p class="zh" lang="zh-Hant">遇到問題時，歡迎隨時透過LINE聊天室聯繫我們，日文或中文都可以。</p></div>
       <div class="safe"><h3 class="ja">交流のあとに、ひとこと</h3><h3 class="zh" lang="zh-Hant">交流後，留下一句話</h3><p class="ja">会ったあとに、お互いの感想を運営にお寄せください。次のご紹介に役立てます。</p><p class="zh" lang="zh-Hant">見面後，歡迎告訴我們彼此的感想，幫助我們做更好的介紹。</p></div>
     </div>
+    <p class="rules-link" style="margin-top:24px;text-align:center;font-size:15px"><a style="color:var(--rose-deep);text-decoration:underline" href="rules.html" class="ja">参加のルールを読む →</a><a style="color:var(--rose-deep);text-decoration:underline" href="rules.html#zh" class="zh" lang="zh-Hant">閱讀參加規則 →</a></p>
   </div>
 </section>
 
@@ -351,7 +352,7 @@
     <h2>おたがいさまで、<br>日台の旅をもっと近く。</h2>
     <p class="sub ja">まずはLINEで友だち追加から。登録・交流は無料です。</p>
     <p class="sub zh" lang="zh-Hant">先從加LINE好友開始吧。登記與交流都免費。</p>
-    <div class="cta"><a class="btn js-line" href="https://line.cnw2026.com/auth/line?ref=otg_lp_ja&amp;form=3a4e02b7-5c29-4c48-af55-c3487ec04024">LINEで登録する<small lang="zh-Hant">用LINE登記</small></a></div>
+    <div class="cta"><a class="btn js-line" href="rules.html">LINEで登録する<small lang="zh-Hant">用LINE登記</small></a></div>
   </div>
 </section>
 
@@ -365,7 +366,8 @@
 <script src="members.js"></script>
 <script>
 {
-  const LINKS={ja:"https://line.cnw2026.com/auth/line?ref=otg_lp_ja&form=3a4e02b7-5c29-4c48-af55-c3487ec04024",zh:"https://line.cnw2026.com/auth/line?ref=otg_lp_zh&form=ec775e3f-b403-465c-8c65-d0c08ca7b19b"};
+  // 登録の前に参加のルールを読んでもらう（2026-12-11 木村さん）。LINE の登録リンクは rules.html の同意のあとに出す
+  const LINKS={ja:"rules.html#ja",zh:"rules.html#zh"};
   const root=document.documentElement;
   function setLang(l){
     root.dataset.l=l; root.lang=l==="zh"?"zh-Hant":"ja";
